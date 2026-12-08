@@ -8,7 +8,7 @@ const colors=['#79d6e3','#9bcb91','#e9ba75','#d698cd'];
 const sizes=['小','中','大','特大'];
 const bands=['極小','小','中小','中','中大','大','特大','巨大'];
 const jewels=[
-  ['','空きソケット'],['split','分裂した人格 / Split Personality'],['hero','英雄の悲劇 / Heroic Tragedy'],
+  ['','空きソケット'],['split','分裂した人格 / Split Personality'],
   ['void','虚空より来たる / From Nothing'],['meta','制御された変質 / Controlled Metamorphosis']
 ];
 
@@ -129,10 +129,9 @@ async function init(){
       $('param').value=j.band;
     }
     $('jewelNote').textContent=!plan.allocated.has(n.key)?'ソケットを割り振ると装着できます。':({
-      hero:'征服範囲を表示します。シードと指導者で変わる効果は集計対象外です。',
-      void:'指定キーストーンの小半径内で個別に取得できます。1.0の半径30%減を仮適用しています。',
+      void:'指定キーストーンの小半径内で個別に取得できます。',
       split:'選んだ開始地点からもパッシブの経路を伸ばせます。',
-      meta:'環帯の内半径・外半径に1.0の30%減を仮適用しています。環帯内のパッシブを個別に取得できます。耐性のロールは集計対象外です。'
+      meta:'環帯内のパッシブを個別に取得できます。耐性のロールは集計対象外です。'
     }[j.kind]||'装着するジュエルを選択してください。');
   }
   function starts(){return [...plan.nodes.values()].filter(n=>n.classStartIndex)}
@@ -165,14 +164,8 @@ async function init(){
       (p.isKeystone?[baseRadii[0]]:baseRadii).forEach((r,i)=>map.rings.push([k,r,colors[i]]));
       if(!p.isKeystone)for(const r of new Set(ringBands.flat()))if(!baseRadii.includes(r))map.rings.push([k,r,'#ac90bd88']);
     }
-    const conquered=new Set();
     for(const [k,j] of plan.jewels){
       if(j.kind==='void')map.rings.push([j.target,baseRadii[0],'#72e6d5']);
-      if(j.kind==='hero'){
-        const radius=baseRadii[3];
-        map.rings.push([k,radius,'#ff9d73']);
-        for(const id of plan.allocated)if(id!==k && plan.inRange(plan.nodes.get(id),k,0,radius))conquered.add(id);
-      }
       if(j.kind==='meta')for(const r of ringBands[j.band])map.rings.push([k,r,'#dc9cff']);
     }
     $('undo').disabled=!undoStack.length;
@@ -180,9 +173,9 @@ async function init(){
     const points=plan.points();
     $('points').textContent=points.passive+points.asc;
     $('breakdown').textContent='通常 '+points.passive+' / 昇格 '+points.asc;
-    const rows=summary([...plan.allocated].filter(k=>!conquered.has(k)).map(k=>plan.nodes.get(k)));
+    const rows=summary([...plan.allocated].map(k=>plan.nodes.get(k)));
     $('summary').replaceChildren(...rows.map(s=>{const li=document.createElement('li');li.textContent=s;return li}));
-    $('sumNote').textContent=conquered.size?'英雄の悲劇の範囲内 '+conquered.size+' ノードは変化後の効果が未確定です。':rows.length?'同種の加算値を合計。条件付き効果は原文単位で表示。':'取得したノードの効果がここに表示されます。';
+    $('sumNote').textContent=rows.length?'同種の加算値を合計。条件付き効果は原文単位で表示。':'取得したノードの効果がここに表示されます。';
     map.invalidate();
   }
   $('class').onchange=()=>{

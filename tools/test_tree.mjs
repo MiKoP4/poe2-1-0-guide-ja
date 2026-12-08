@@ -20,9 +20,9 @@ for(const [i,c] of data.classes.entries()){
   }
 }
 // Expected distances in exported tree coordinates, including the 1.2 unit conversion.
-assert.deepEqual(baseRadii.map(r=>r*radiusScale),[840,966,1092,1260]);
+assert.deepEqual(baseRadii.map(r=>r*radiusScale),[1200,1380,1560,1800]);
 assert.deepEqual(ringBands.map(b=>b.map(r=>r*radiusScale)),[
-  [546,798],[672,924],[798,1050],[924,1176],[1050,1302],[1176,1428],[1386,1638],[1512,1764]
+  [780,1140],[960,1320],[1140,1500],[1320,1680],[1500,1860],[1680,2040],[1980,2340],[2160,2520]
 ]);
 p.setClass(1);
 const socket=[...p.nodes.values()].find(n=>n.isJewelSocket&&p.path(n.key).length>2);
@@ -35,17 +35,17 @@ p.jewels.set(socket.key,{kind:'void',target:keystone.key});
 const remote=[...p.nodes.values()].find(n=>p.remote(n,p.allocated)&&!p.allocated.has(n.key));
 assert.ok(remote);
 const probe=(origin,dx)=>({x:origin.x+dx,y:origin.y});
-assert.ok(p.remote(probe(keystone,839),p.allocated));
-assert.ok(!p.remote(probe(keystone,841),p.allocated));
-assert.ok(p.inRange(probe(socket,1259),socket.key,0,baseRadii[3]));
-assert.ok(!p.inRange(probe(socket,1261),socket.key,0,baseRadii[3]));
+assert.ok(p.remote(probe(keystone,1199),p.allocated));
+assert.ok(!p.remote(probe(keystone,1201),p.allocated));
+assert.ok(p.inRange(probe(socket,1799),socket.key,0,baseRadii[3]));
+assert.ok(!p.inRange(probe(socket,1801),socket.key,0,baseRadii[3]));
 assert.deepEqual(p.path(remote.key),[remote.key]);
 assert.notDeepEqual(p.path(keystone.key),[keystone.key]);
 allocate(remote.key);
 p.jewels.clear();p.prune();
 assert.ok(!p.allocated.has(remote.key));
 p.jewels.set(socket.key,{kind:'meta',band:4});
-for(const [distance,expected] of [[1049,false],[1051,true],[1301,true],[1303,false]]){
+for(const [distance,expected] of [[1499,false],[1501,true],[1859,true],[1861,false]]){
   assert.equal(p.remote(probe(socket,distance),p.allocated),expected);
 }
 assert.ok([...p.nodes.values()].some(n=>p.remote(n,p.allocated)));
