@@ -115,6 +115,8 @@ a.db-term:hover,a.db-term:focus-visible{color:#f3d292}
 .asc-groups{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(1.2rem,3vw,2.7rem)}
 .asc-groups figure{margin:0 0 1.2rem}
 .asc-groups figcaption{margin-top:.3rem;color:#d9c6a9;font-size:.92rem}
+.asc-assassin{grid-column:1/-1}
+.asc-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,28rem),1fr));gap:0 clamp(1.2rem,3vw,2.7rem)}
 .asc-image{display:block;cursor:zoom-in;border:1px solid #584a3b;background:#141414}
 .asc-image:hover{border-color:#daaa78}
 .asc-image img{display:block;width:100%;height:auto}
@@ -172,6 +174,24 @@ html:has(#ascendancy-viewer[open]){overflow:hidden}
         </a>
         <figcaption>アセンダンシーノード7種と動画解説</figcaption>
       </figure>
+    </section>
+    <section class="asc-assassin" aria-labelledby="asc-assassin">
+      <h3 id="asc-assassin">アサシン</h3>
+      <div class="asc-pair">
+        <figure>
+          <a class="asc-image" href="images/ascendancy/assassin-part1-ja.png" aria-haspopup="dialog" aria-label="アサシンのキルストリーク・壊死毒・ステルスの和訳図を拡大表示">
+            <img src="images/ascendancy/assassin-part1-ja.webp" width="3840" height="2160" loading="lazy" decoding="async" alt="リーパーズタッチ、キルストリークの9段階の報酬、壊死毒、ステルスの効果を示すアサシンのツリー">
+          </a>
+          <figcaption>リーパーズタッチ・キルストリーク・壊死毒</figcaption>
+        </figure>
+        <figure>
+          <a class="asc-image" href="images/ascendancy/assassin-part2-ja.png" aria-haspopup="dialog" aria-label="アサシンのブラッドストーカー・暗殺者の呪印・ダークネスの和訳図を拡大表示">
+            <img src="images/ascendancy/assassin-part2-ja.webp" width="3840" height="2160" loading="lazy" decoding="async" alt="ブラッドストーカー、暗殺者の呪印、ダークネス、影の外套の効果を示すアサシンのツリー">
+          </a>
+          <figcaption>ブラッドストーカー・暗殺者の呪印・ダークネス</figcaption>
+        </figure>
+      </div>
+      <p class="asc-help"><a href="https://pathofexile2.com/community/post/683">GGG公式パッチノートの掲載図</a>を独自に和訳。スキル名・ノード名には仮訳を含みます。</p>
     </section>
   </div>
 </main>
