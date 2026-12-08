@@ -19,6 +19,10 @@ h3{font-size:20px;color:#f5e2c3}#english,small,.entry-en{color:#afa99f;font-size
 #panelToggle{position:absolute;right:0;top:9px;border-radius:4px 0 0 4px;min-width:30px;min-height:34px;background:#272620;color:#ead4ac}
 #jewelPanel{position:absolute;z-index:2;width:min(275px,calc(100% - 16px));max-height:calc(100% - 16px);overflow:auto;padding:10px 12px;border:1px solid #97815d;border-radius:5px;background:#1c1b18;box-shadow:0 4px 18px #0009}
 .jewel-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.jewel-title h2{font-size:15px;color:#ebd1a1}
+#jewelPanel label{grid-template-columns:minmax(0,1fr)}
+#jewelPanel select{min-width:0;width:100%;text-overflow:ellipsis}
+.build-controls{display:grid;justify-items:end;gap:2px}
+.build-actions{display:flex;gap:4px;flex-wrap:wrap}.build-actions button{font-size:12px;padding:3px 7px}
 #closeJewel{font-size:18px;line-height:1;padding:3px 7px}
 #jewelNote{margin:8px 0}#socketAction{font-size:12px}#editJewel{margin:8px 14px}
 @media(max-width:720px){.tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px}.tools .search{grid-column:1}.points{justify-content:end;gap:3px;flex-wrap:wrap}.workspace{display:block;height:auto}.map{height:56dvh;min-height:290px}.workspace:has(#sidebar[hidden]) .map{height:74dvh}aside{border:0;overflow:visible}.maptools{left:6px;bottom:6px}main{padding:3px 0}.tools select{width:100%}}

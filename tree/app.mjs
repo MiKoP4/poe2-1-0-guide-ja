@@ -19,6 +19,8 @@ async function init(){
   const plan=new Planner(data);
   const previews=new Set();
   const builds=new Map();
+  let undoStack=[];
+
   let selected=plan.start;
   const popup=$('jewelPanel');
   const map=new TreeMap($('map'),plan,(n,allocate)=>{
@@ -95,7 +97,9 @@ async function init(){
     let msg='';
     if(allocate){
       const before=plan.allocated.size,removing=plan.allocated.has(key);
+      const previous=plan.snapshot();
       const success=plan.toggle(key);
+      if(success)undoStack.push(previous);
       msg=success?(Math.abs(plan.allocated.size-before)+' ノードを'+(removing?'解除':'取得')):'このノードへの割り振り条件を満たしていません';
     }
     $('status').textContent=msg;
@@ -171,6 +175,8 @@ async function init(){
       }
       if(j.kind==='meta')for(const r of ringBands[j.band])map.rings.push([k,r,'#dc9cff']);
     }
+    $('undo').disabled=!undoStack.length;
+    $('reset').disabled=!plan.allocated.size&&!previews.size;
     const points=plan.points();
     $('points').textContent=points.passive+points.asc;
     $('breakdown').textContent='通常 '+points.passive+' / 昇格 '+points.asc;
@@ -180,14 +186,35 @@ async function init(){
     map.invalidate();
   }
   $('class').onchange=()=>{
-    builds.set(plan.classIndex,{asc:plan.ascId,points:new Set(plan.allocated),jewels:new Map(plan.jewels)});
+    builds.set(plan.classIndex,{...plan.snapshot(),undoStack});
     plan.setClass(Number($('class').value));
     const saved=builds.get(plan.classIndex);
-    plan.setAsc(saved?.asc||data.classes[plan.classIndex].asc[0]?.id||'');
-    if(saved){plan.allocated=saved.points;plan.jewels=saved.jewels;plan.prune()}
+    undoStack=saved?.undoStack??[];
+    if(saved)plan.restore(saved);
+    else plan.setAsc(data.classes[plan.classIndex].asc[0]?.id||'');
     previews.clear();selected=plan.start;ascOptions();map.layout();home();find();select(selected);
   };
-  $('asc').onchange=()=>{plan.setAsc($('asc').value);map.layout();home();find();select(plan.start)};
+  $('asc').onchange=()=>{
+    undoStack.push(plan.snapshot());
+    plan.setAsc($('asc').value);map.layout();home();find();select(plan.start);
+  };
+  $('reset').onclick=()=>{
+    undoStack.push({...plan.snapshot(),previews:new Set(previews)});
+    plan.allocated.clear();plan.jewels.clear();previews.clear();
+    select(plan.start);
+  };
+  $('undo').onclick=()=>{
+    const previous=undoStack.pop();
+    if(!previous)return;
+    const changedAsc=plan.ascId!==previous.asc;
+    plan.restore(previous);
+    if(previous.previews){
+      previews.clear();
+      for(const key of previous.previews)previews.add(key);
+    }
+    if(changedAsc){ascOptions();map.layout();find()}
+    select(plan.nodes.has(selected)?selected:plan.start);
+  };
   $('panelToggle').onclick=()=>sidebar($('sidebar').hidden);
   $('query').oninput=()=>{if($('query').value.trim())sidebar(true);find()};
   $('results').onchange=()=>{
@@ -210,6 +237,7 @@ async function init(){
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!popup.hidden)$('closeJewel').click()});
   $('rings').onchange=()=>{if($('rings').checked)previews.add(selected);else previews.delete(selected);render()};
   $('jewel').onchange=()=>{
+    undoStack.push(plan.snapshot());
     const kind=$('jewel').value;
     if(kind){
       const jewel={kind};
@@ -222,6 +250,7 @@ async function init(){
     plan.prune();render();
   };
   $('param').onchange=()=>{
+    undoStack.push(plan.snapshot());
     const j=plan.jewels.get(selected);
     if(j.kind==='meta')j.band=Number($('param').value);
     else j.target=Number($('param').value);

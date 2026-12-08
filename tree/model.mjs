@@ -14,6 +14,16 @@ export class Planner {
     this.setClass(data.classes.findIndex(c => c.asc.length));
   }
 
+  snapshot() {
+    return {asc:this.ascId, points:new Set(this.allocated), jewels:structuredClone(this.jewels)};
+  }
+
+  restore(state) {
+    if(this.ascId!==state.asc)this.setAsc(state.asc);
+    this.allocated=state.points;
+    this.jewels=state.jewels;
+  }
+
   setClass(index) {
     this.classIndex = index;
     this.allocated.clear();
