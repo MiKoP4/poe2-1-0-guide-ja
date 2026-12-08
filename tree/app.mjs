@@ -1,0 +1,180 @@
+import {Planner, label, summary, baseRadii, ringBands} from './model.mjs';
+import {TreeMap} from './map.mjs';
+
+const $=id=>document.getElementById(id);
+const option=(text,value)=>new Option(text,value);
+const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
+const colors=['#79d6e3','#9bcb91','#e9ba75','#d698cd'];
+const sizes=['小','中','大','特大'];
+const bands=['極小','小','中小','中','中大','大','特大','巨大'];
+const jewels=[
+  ['','空きソケット'],['split','分裂した人格 / Split Personality'],['hero','英雄の悲劇 / Heroic Tragedy'],
+  ['void','虚空より来たる / From Nothing'],['meta','制御された変質 / Controlled Metamorphosis']
+];
+
+async function init(){
+  const response=await fetch('./snapshot.json');
+  if(!response.ok)throw Error('HTTP '+response.status);
+  const data=await response.json();
+  const plan=new Planner(data);
+  const previews=new Set();
+  const builds=new Map();
+  let selected=plan.start;
+  const map=new TreeMap($('map'),plan,(n,allocate)=>select(n.key,allocate));
+  $('version').textContent='GGG export · '+data.version+' · '+data.commit.slice(0,7);
+  $('version').href='https://github.com/grindinggear/poe2-skilltree-export/tree/'+data.commit;
+  data.classes.forEach((c,i)=>{if(c.asc.length)$('class').add(option(label(c),i))});
+  $('class').value=plan.classIndex;
+  for(const [v,t] of jewels)$('jewel').add(option(t,v));
+
+  function ascOptions(){
+    $('asc').replaceChildren(option('選択なし',''));
+    for(const a of data.classes[plan.classIndex].asc)$('asc').add(option(label(a),a.id));
+    $('asc').value=plan.ascId;
+  }
+  function home(){
+    map.focus({px:0,py:0},Math.max(.055,Math.min(.19,map.canvas.clientHeight/5900,map.canvas.clientWidth/6500)));
+  }
+  function find(){
+    const terms=normalize($('query').value).trim().split(/\s+/).filter(Boolean);
+    map.matches.clear();
+    const list=document.createDocumentFragment();
+    if(terms.length)for(const n of plan.nodes.values()){
+      const hay=normalize([label(n),...n.stats.flat()].join(' '));
+      if(terms.every(t=>hay.includes(t))){
+        map.matches.add(n.key);list.append(option(label(n)+' · '+n.key,n.key));
+      }
+    }
+    $('results').replaceChildren(list);
+    $('results').selectedIndex=-1;
+    $('count').textContent='表示中のツリーで '+map.matches.size+' 件';
+    $('resultsPanel').hidden=!terms.length;
+    map.invalidate();
+  }
+  function select(key,allocate=false){
+    selected=key;
+    let msg='';
+    if(allocate){
+      const before=plan.allocated.size,removing=plan.allocated.has(key);
+      const success=plan.toggle(key);
+      msg=success?(Math.abs(plan.allocated.size-before)+' ノードを'+(removing?'解除':'取得')):'このノードへの割り振り条件を満たしていません';
+    }
+    $('status').textContent=msg;
+    render();
+  }
+  function jewelControls(n){
+    const socket=n?.isJewelSocket&&!n.asc;
+    $('jewelPanel').hidden=!socket;
+    if(!socket)return;
+    const j=plan.jewels.get(n.key)||{kind:''};
+    $('jewel').value=j.kind;
+    $('jewel').disabled=!plan.allocated.has(n.key);
+    $('paramLabel').hidden=!['void','split','meta'].includes(j.kind);
+    $('param').replaceChildren();
+    if(j.kind==='void'){
+      $('paramName').textContent='対象キーストーン（1個）';
+      for(const k of keys())$('param').add(option(label(k),k.key));
+      $('param').value=j.target;
+    }else if(j.kind==='split'){
+      $('paramName').textContent='追加の開始地点';
+      for(const k of starts())$('param').add(option(startLabel(k),k.key));
+      $('param').value=j.target;
+    }else if(j.kind==='meta'){
+      $('paramName').textContent='有効な環帯';
+      ringBands.forEach(([inner,outer],i)=>$('param').add(option(bands[i]+' ('+inner+'–'+outer+')',i)));
+      $('param').value=j.band;
+    }
+    $('jewelNote').textContent=!plan.allocated.has(n.key)?'ソケットを割り振ると装着できます。':({
+      hero:'征服範囲を表示します。シードと指導者で変わる効果は集計対象外です。',
+      void:'選んだキーストーン周囲の小半径で、離れたパッシブを個別に取得できます。',
+      split:'選んだ開始地点からもパッシブの経路を伸ばせます。',
+      meta:'選んだ環帯内のパッシブを個別に取得できます。耐性のロールは集計対象外です。'
+    }[j.kind]||'装着するジュエルを選択してください。');
+  }
+  function starts(){return [...plan.nodes.values()].filter(n=>n.classStartIndex)}
+  function startLabel(n){return n.classStartIndex.map(i=>label(data.classes[i])).join('・')}
+  function keys(){return [...plan.nodes.values()].filter(n=>n.isKeystone&&!n.asc).sort((a,b)=>a.ja.localeCompare(b.ja,'ja'))}
+  function render(){
+    const n=plan.nodes.get(selected);
+    map.selected=selected;
+    $('name').textContent=n?.ja||n?.en||'ノードを選択';
+    $('english').textContent=n?.en||'';
+    $('stats').replaceChildren();
+    for(const [en,ja] of n?.stats||[]){
+      const row=document.createElement('p'), eng=document.createElement('span');
+      row.textContent=ja;eng.className='entry-en';eng.lang='en';eng.textContent=en;row.append(eng);$('stats').append(row);
+    }
+    $('toggle').hidden=!n||!!n.classStartIndex||!!n.isAscendancyStart;
+    $('toggle').textContent=plan.allocated.has(selected)?'割り振りを解除':'最短経路で割り振る';
+    $('radiusPanel').hidden=!n||!(n.isJewelSocket||n.isKeystone)||n.asc;
+    $('ringLabel').textContent=n?.isKeystone?'小半径を表示':'すべての半径を表示';
+    $('rings').checked=previews.has(selected);
+    $('legend').replaceChildren();
+    if(n && previews.has(selected)){
+      const labels=n.isKeystone?['小']:[...sizes,'変質の8環帯'];
+      labels.forEach((s,i)=>{const el=document.createElement('span');el.className='legend';el.style.color=colors[i]||'#a995b8';el.textContent='○ '+s;$('legend').append(el)});
+    }
+    jewelControls(n);
+    map.rings=[];
+    for(const k of previews){
+      const p=plan.nodes.get(k);if(!p)continue;
+      (p.isKeystone?[baseRadii[0]]:baseRadii).forEach((r,i)=>map.rings.push([k,r,colors[i]]));
+      if(!p.isKeystone)for(const r of new Set(ringBands.flat()))if(!baseRadii.includes(r))map.rings.push([k,r,'#ac90bd88']);
+    }
+    const conquered=new Set();
+    for(const [k,j] of plan.jewels){
+      if(j.kind==='void')map.rings.push([j.target,baseRadii[0],'#72e6d5']);
+      if(j.kind==='hero'){
+        map.rings.push([k,1500,'#ff9d73']);
+        for(const id of plan.allocated)if(id!==k && plan.inRange(plan.nodes.get(id),k,0,1500))conquered.add(id);
+      }
+      if(j.kind==='meta')for(const r of ringBands[j.band])map.rings.push([k,r,'#dc9cff']);
+    }
+    const points=plan.points();
+    $('points').textContent=points.passive+points.asc;
+    $('breakdown').textContent='通常 '+points.passive+' / 昇格 '+points.asc;
+    const rows=summary([...plan.allocated].filter(k=>!conquered.has(k)).map(k=>plan.nodes.get(k)));
+    $('summary').replaceChildren(...rows.map(s=>{const li=document.createElement('li');li.textContent=s;return li}));
+    $('sumNote').textContent=conquered.size?'英雄の悲劇の範囲内 '+conquered.size+' ノードは変化後の効果が未確定です。':rows.length?'同種の加算値を合計。条件付き効果は原文単位で表示。':'取得したノードの効果がここに表示されます。';
+    map.invalidate();
+  }
+  $('class').onchange=()=>{
+    builds.set(plan.classIndex,{asc:plan.ascId,points:new Set(plan.allocated),jewels:new Map(plan.jewels)});
+    plan.setClass(Number($('class').value));
+    const saved=builds.get(plan.classIndex);
+    plan.setAsc(saved?.asc||data.classes[plan.classIndex].asc[0]?.id||'');
+    if(saved){plan.allocated=saved.points;plan.jewels=saved.jewels;plan.prune()}
+    previews.clear();selected=plan.start;ascOptions();map.layout();home();find();select(selected);
+  };
+  $('asc').onchange=()=>{plan.setAsc($('asc').value);map.layout();home();find();select(plan.start)};
+  $('query').oninput=find;
+  $('results').onchange=()=>{const k=Number($('results').value);if(plan.nodes.has(k)){map.focus(plan.nodes.get(k),.3);select(k)}};
+  $('toggle').onclick=()=>select(selected,true);
+  $('rings').onchange=()=>{if($('rings').checked)previews.add(selected);else previews.delete(selected);render()};
+  $('jewel').onchange=()=>{
+    const kind=$('jewel').value;
+    if(kind){
+      const jewel={kind};
+      if(kind==='void')jewel.target=keys()[0].key;
+      if(kind==='split')jewel.target=starts().find(k=>k.key!==plan.start).key;
+      if(kind==='meta')jewel.band=0;
+      plan.jewels.set(selected,jewel);
+    }
+    else plan.jewels.delete(selected);
+    plan.prune();render();
+  };
+  $('param').onchange=()=>{
+    const j=plan.jewels.get(selected);
+    if(j.kind==='meta')j.band=Number($('param').value);
+    else j.target=Number($('param').value);
+    plan.prune();render();
+  };
+  $('zoomIn').onclick=()=>map.zoom(1.5);$('zoomOut').onclick=()=>map.zoom(1/1.5);$('center').onclick=home;
+  $('fit').onclick=()=>{
+    const nodes=[...plan.nodes.values()],xs=nodes.map(n=>n.px),ys=nodes.map(n=>n.py);
+    const left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys);
+    map.focus({px:(left+right)/2,py:(top+bottom)/2},Math.min(map.canvas.clientWidth/(right-left),map.canvas.clientHeight/(bottom-top))*.95);
+  };
+  plan.setAsc(data.classes[plan.classIndex].asc[0].id);ascOptions();map.layout();home();render();
+}
+init().catch(e=>{$('version').textContent='データを読み込めませんでした。ページを再読み込みしてください。';console.error(e)});

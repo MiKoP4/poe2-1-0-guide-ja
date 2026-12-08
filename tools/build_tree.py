@@ -1,0 +1,145 @@
+"""Build a static snapshot from a checkout of grindinggear/poe2-skilltree-export."""
+import argparse
+import hashlib
+import json
+import re
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "tree"
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def plain(text):
+    text = re.sub(r"\[([^\[\]]+)\]", lambda m: m[1].split("|")[-1], text)
+    return re.sub(r"<underline>\{([^}]+)\}", r"\1", text).strip()
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("official", type=Path, nargs="?", help="Existing official checkout. Default: fetch current main.")
+    p.add_argument("--locales", nargs=2, type=Path, metavar=("EN", "JA"))
+    args = p.parse_args()
+    with tempfile.TemporaryDirectory() as tmp:
+        checkout = args.official
+        if not checkout:
+            checkout = Path(tmp) / "export"
+            subprocess.run(["git", "clone", "--depth", "1", "https://github.com/grindinggear/poe2-skilltree-export.git", checkout], check=True)
+        build(checkout, args.locales)
+
+
+def build(checkout, locales):
+    def git(*cmd):
+        return subprocess.check_output(["git", "-C", checkout, *cmd], text=True).strip()
+    if git("status", "--porcelain", "--", "data.json", "assets"):
+        raise ValueError("Official export has local changes")
+    version = git("log", "-1", "--format=%s")
+    if not re.fullmatch(r"\d+\.\d+(?:\.\d+)?[a-z]?", version):
+        raise ValueError(f"Verify upstream version before publishing: {version}")
+    source = read(checkout / "data.json")
+    en, ja = [read(path) for path in locales] if locales else [{}, {}]
+    names, stats = {}, {}
+    previous_classes = {}
+    if not locales and (OUT / "snapshot.json").exists():
+        previous = read(OUT / "snapshot.json")
+        previous_classes = {c["en"]: c for c in previous["classes"]}
+        for n in [*previous["nodes"].values(), *previous["overrides"].values()]:
+            if n["ja"]:
+                names[n["en"]] = n["ja"]
+            stats.update({e: j for e, j in n["stats"] if j})
+    for key, n in en.get("nodes", {}).items():
+        j = ja["nodes"].get(key, {})
+        if n.get("id") != j.get("id") or not n.get("name") or not j.get("name"):
+            continue
+        names[plain(n["name"])] = plain(j["name"])
+        if len(n.get("stats", [])) == len(j.get("stats", [])):
+            for e, t in zip(n.get("stats", []), j.get("stats", [])):
+                stats[plain(e)] = plain(t)
+                if ": " in e and ": " in t:
+                    stats.setdefault(plain(e.split(": ", 1)[1]), plain(t.split(": ", 1)[1]))
+    manual = read(Path(__file__).with_name("tree-ja.json"))
+    names.update(manual["names"])
+    stats.update(manual["stats"])
+    frames = read(checkout / "assets/skills.json")["frames"]
+    icons = {}
+    missing_names, missing_stats = set(), set()
+
+    def project(n):
+        english = plain(n["name"])
+        name = names.get(english, "")
+        local_en = en.get("nodes", {}).get(str(n["skill"]), {})
+        local_ja = ja.get("nodes", {}).get(str(n["skill"]), {})
+        if (local_en.get("id") == local_ja.get("id") == n["id"]
+                and local_en.get("name") == n["name"] and local_ja.get("name")):
+            name = plain(local_ja["name"])
+        if english and not name:
+            missing_names.add(english)
+        lines = [plain(s) for s in n.get("stats", [])]
+        missing_stats.update(s for s in lines if s not in stats)
+        kind = "keystone" if n.get("isKeystone") else "notable" if n.get("isNotable") else "normal"
+        sprite = kind + "Active:" + n.get("icon", "")
+        if sprite not in frames:
+            sprite = "normalActive:" + n.get("icon", "")
+        frame = frames.get(sprite)
+        record = dict(en=english, ja=name, stats=[[s, stats.get(s, "")] for s in lines])
+        if frame:
+            rect = frame["frame"]
+            icons[sprite] = [rect[k] for k in ("x", "y", "w", "h")]
+            record["icon"] = sprite
+        for key in ("ascendancyId", "classStartIndex", "isAscendancyStart", "isFree", "isMastery",
+                    "isBlighted", "isKeystone", "isNotable", "isJewelSocket", "multipleChoiceParent",
+                    "keystonesInRadius", "unlockConstraint"):
+            if n.get(key):
+                record[key] = n[key]
+        return record
+
+    nodes = {k: dict(project(n), x=n["x"], y=n["y"]) for k, n in source["nodes"].items() if k != "root"}
+    overrides = {k: project(n) for k, n in source["skillOverrides"].items()}
+    edges = []
+    for e in source["edges"]:
+        if "root" in (e["from"], e["to"]):
+            continue
+        if str(e["from"]) not in nodes or str(e["to"]) not in nodes:
+            raise ValueError(f"Missing edge endpoint {e}")
+        edge = [int(e["from"]), int(e["to"])]
+        if "orbitX" in e:
+            edge.extend([e["orbitX"], e["orbitY"]])
+        edges.append(edge)
+    classes = []
+    for i, c in enumerate(source["classes"]):
+        jc = ja.get("classes", [])[i] if i < len(ja.get("classes", [])) and en["classes"][i]["name"] == c["name"] else {}
+        last = previous_classes.get(c["name"], {})
+        translations = {(a["id"], a["en"]): a["ja"] for a in last.get("asc", [])}
+        official_names = {a["id"]: a["name"] for a in en.get("classes", [])[i]["ascendancies"]} if jc else {}
+        translations.update({(a["id"], official_names.get(a["id"])): a["name"] for a in jc.get("ascendancies", [])})
+        classes.append(dict(en=c["name"], ja=jc.get("name", last.get("ja", "")), pairs=c.get("overridePairs", {}),
+                            asc=[dict(id=a["id"], en=a["name"], ja=translations.get((a["id"], a["name"]), ""),
+                                      pairs=a.get("overridePairs", {})) for a in c["ascendancies"] if a.get("name")]))
+    snapshot = dict(version=version, commit=git("rev-parse", "HEAD"), nodes=nodes, edges=edges,
+                    overrides=overrides, classes=classes, icons=icons,
+                    localeHashes=[hashlib.sha256(path.read_bytes()).hexdigest() for path in locales or []])
+    OUT.mkdir(exist_ok=True)
+    (OUT / "snapshot.json").write_text(json.dumps(snapshot, ensure_ascii=False, separators=(",", ":")), encoding="utf8")
+    shutil.copyfile(checkout / "assets/skills.webp", OUT / "skills.webp")
+    index = ROOT / "index.html"
+    with index.open(encoding="utf8", newline="") as f:
+        html = f.read()
+    tab = ".".join(version.split(".")[:2])
+    html, count = re.subn(r'(<a href="#tree">)スキルツリー（[^）]+）', rf"\g<1>スキルツリー（{tab}版）", html)
+    if count != 1:
+        raise ValueError("Expected one #tree tab")
+    with index.open("w", encoding="utf8", newline="") as f:
+        f.write(html)
+    print(version, len(nodes), "nodes;", len(edges), "edges")
+    print("Untranslated names:", sorted(missing_names))
+    print("Untranslated stats:", sorted(missing_stats))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,188 @@
+export const radiusScale = 1.2;
+export const baseRadii = [1000, 1150, 1300, 1500];
+export const ringBands = [[650,950],[800,1100],[950,1250],[1100,1400],[1250,1550],[1400,1700],[1650,1950],[1800,2100]];
+export const label = n => [n.ja, n.en].filter(Boolean).join(' / ');
+
+export class Planner {
+  constructor(data) {
+    this.data = data;
+    this.allocated = new Set();
+    this.jewels = new Map();
+    this.setClass(data.classes.findIndex(c => c.asc.length));
+  }
+
+  setClass(index) {
+    this.classIndex = index;
+    this.allocated.clear();
+    this.jewels.clear();
+    this.setAsc('');
+  }
+
+  setAsc(id) {
+    const cls = this.data.classes[this.classIndex];
+    const asc = cls.asc.find(a => a.id === id);
+    const pairs = {...cls.pairs, ...asc?.pairs};
+    const originals = this.data.nodes;
+    // Alternate ascendancies share the geometry of the nodes they override.
+    const parent = Object.keys(asc?.pairs || {}).map(k => originals[k]?.ascendancyId).find(Boolean);
+    const branch = Object.values(originals).some(n => n.isAscendancyStart && n.ascendancyId === id) ? id : parent;
+    this.nodes = new Map();
+    this.ascId = id;
+    for (const [key, base] of Object.entries(originals)) {
+      if (base.ascendancyId && base.ascendancyId !== branch) continue;
+      if (base.isBlighted || base.isMastery) continue;
+      const n = {...base, ...this.data.overrides[pairs[key]], key: Number(key), asc: !!base.ascendancyId, links: []};
+      if (n.classStartIndex?.includes(this.classIndex)) {
+        this.start = n.key;
+        Object.assign(n, {ja: cls.ja, en: cls.en});
+      }
+      if (n.isAscendancyStart && asc) Object.assign(n, {ja: asc.ja, en: asc.en});
+      this.nodes.set(n.key, n);
+    }
+    this.edges = this.data.edges.filter(([u,v]) => {
+      const a = this.nodes.get(u), b = this.nodes.get(v);
+      if (!a || !b || a.asc !== b.asc) return false;
+      a.links.push(v);
+      b.links.push(u);
+      return true;
+    });
+    this.prune();
+  }
+
+  roots(reached) {
+    const roots = [this.start];
+    for (const n of this.nodes.values()) if (n.isAscendancyStart) roots.push(n.key);
+    for (const [socket, jewel] of this.jewels) {
+      if (reached.has(socket) && jewel.kind === 'split') roots.push(jewel.target);
+    }
+    return new Set(roots);
+  }
+
+  unlocked(n, reached) {
+    const rule = n.unlockConstraint;
+    return !rule || ((!rule.ascendancy || rule.ascendancy === this.ascId) && rule.nodes.every(id => reached.has(id)));
+  }
+
+  remote(n, reached) {
+    if (n.asc || n.classStartIndex || n.isJewelSocket) return false;
+    for (const [socket, j] of this.jewels) {
+      if (!reached.has(socket)) continue;
+      if (j.kind === 'void' && j.target !== n.key && this.inRange(n, j.target, 0, baseRadii[0])) return true;
+      if (j.kind === 'meta' && this.inRange(n, socket, ...ringBands[j.band])) return true;
+    }
+    return false;
+  }
+
+  inRange(n, center, inner, outer) {
+    const c = this.nodes.get(center);
+    if (!c || n.asc) return false;
+    const r = Math.hypot(n.x - c.x, n.y - c.y) / radiusScale;
+    return r >= inner && r <= outer;
+  }
+
+  // Only nodes connected to a real start may extend a path outside a jewel's radius.
+  connected(reached) {
+    const roots = this.roots(reached);
+    const queue = [...roots];
+    const visited = new Set(queue);
+    for (let i=0; i<queue.length; i++) {
+      for (const key of this.nodes.get(queue[i])?.links || []) {
+        if (visited.has(key) || !this.allocated.has(key)) continue;
+        const n = this.nodes.get(key);
+        if (n.classStartIndex || !this.unlocked(n, reached)) continue;
+        visited.add(key);
+        queue.push(key);
+      }
+    }
+    return visited;
+  }
+
+  prune() {
+    let reached = new Set();
+    for (;;) {
+      const next = this.connected(reached);
+      for (const key of this.allocated) {
+        const n = this.nodes.get(key);
+        if (n && this.unlocked(n, reached) && this.remote(n, reached)) next.add(key);
+      }
+      if (next.size === reached.size) break;
+      reached = next;
+    }
+    this.allocated = new Set([...this.allocated].filter(k => reached.has(k) && this.nodes.has(k)));
+    for (const key of this.jewels.keys()) if (!this.allocated.has(key)) this.jewels.delete(key);
+  }
+
+  path(key) {
+    const target = this.nodes.get(key);
+    if (!target || target.classStartIndex || target.isAscendancyStart || !this.unlocked(target,this.allocated)) return [];
+    if (this.remote(target,this.allocated)) return [key];
+    const queue = [...this.connected(this.allocated)];
+    const prev = new Map(queue.map(k => [k,null]));
+    for (let i=0; i<queue.length; i++) {
+      const n = this.nodes.get(queue[i]);
+      if (n.asc !== target.asc) continue;
+      for (const k of n.links) {
+        const m = this.nodes.get(k);
+        if (prev.has(k) || m.classStartIndex || !this.unlocked(m,this.allocated)) continue;
+        prev.set(k,n.key);
+        if (k === key) {
+          const route = [];
+          for (let p=k; prev.get(p) != null; p=prev.get(p)) route.push(p);
+          return route.reverse();
+        }
+        queue.push(k);
+      }
+    }
+    return [];
+  }
+
+  toggle(key) {
+    if (this.allocated.delete(key)) {
+      this.prune();
+      return true;
+    }
+    const route = this.path(key);
+    for (const id of route) {
+      const parent = this.nodes.get(id).multipleChoiceParent;
+      if (parent) for (const old of this.allocated) {
+        if (this.nodes.get(old).multipleChoiceParent === parent) this.allocated.delete(old);
+      }
+      this.allocated.add(id);
+    }
+    return !!route.length;
+  }
+
+  points() {
+    let passive = 0, asc = 0;
+    for (const k of this.allocated) {
+      const n = this.nodes.get(k);
+      if (n.isFree || n.multipleChoiceParent) continue;
+      if (n.asc) asc++;
+      else passive++;
+    }
+    return {passive, asc};
+  }
+}
+
+// Sum only simple additive modifiers. Conditional, multiplicative and compound
+// lines retain their original wording and a count of occurrences.
+export function summary(nodes) {
+  const rows = new Map();
+  for (const n of nodes) for (const [en,ja] of n.stats) {
+    const numbers = en.match(/\d+(?:\.\d+)?/g) || [];
+    const simple = numbers.length === 1 && /^(?:\+\d|\d+(?:\.\d+)?% (?:increased|reduced) )/.test(en)
+      && !/\b(?:per|while|if|for each|when|instead)\b/i.test(en)
+      && (ja.match(/\d+(?:\.\d+)?/g) || []).length === 1;
+    const value = numbers[0];
+    const e = simple ? en.replace(value,'□') : en;
+    const j = simple ? ja.replace(/\d+(?:\.\d+)?/,'□') : ja;
+    const key = e+'\n'+j;
+    const row = rows.get(key) || {e,j,count:0,total:0,simple};
+    row.count++;
+    if (simple) row.total += Number(value);
+    rows.set(key,row);
+  }
+  return [...rows.values()].map(r => r.simple
+    ? label({ja:r.j.replace('□',Number(r.total.toFixed(3))),en:r.e.replace('□',Number(r.total.toFixed(3)))})
+    : label({ja:r.j,en:r.e}) + (r.count>1 ? ' ×'+r.count : ''));
+}
