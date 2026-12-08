@@ -1,11 +1,10 @@
-import {label, radiusScale} from './model.mjs';
+import {radiusScale} from './model.mjs';
 
 export class TreeMap {
-  constructor(canvas, planner, pick) {
+  constructor(canvas, planner, pick, hover) {
     this.canvas=canvas;
     this.ctx=canvas.getContext('2d');
     this.plan=planner;
-    this.pick=pick;
     this.x=0; this.y=0; this.scale=.12;
     this.sprite=new Image();
     this.sprite.onload=()=>this.invalidate();
@@ -20,7 +19,7 @@ export class TreeMap {
     canvas.addEventListener('contextmenu',e=>{
       e.preventDefault();
       const n=this.hit(e.offsetX,e.offsetY);
-      if(n)pick(n,false);
+      pick(n,false);
     });
     canvas.addEventListener('pointerdown',e=>{
       if (this.drag || e.button!==0) return;
@@ -28,29 +27,22 @@ export class TreeMap {
       this.drag={id:e.pointerId,x:e.clientX,y:e.clientY,ox:this.x,oy:this.y,moved:false};
     });
     canvas.addEventListener('pointermove',e=>{
-      const tip=document.querySelector('#hover');
       if (this.drag && this.drag.id===e.pointerId) {
         const dx=e.clientX-this.drag.x, dy=e.clientY-this.drag.y;
         if (Math.hypot(dx,dy)>4) this.drag.moved=true;
         if (this.drag.moved) { this.x=this.drag.ox-dx/this.scale; this.y=this.drag.oy-dy/this.scale; this.invalidate(); }
-        tip.hidden=true;
+        if(this.drag.moved)hover(null);
       } else if (!this.drag) {
-        const n=this.hit(e.offsetX,e.offsetY);
-        tip.hidden=!n;
-        if (n) {
-          tip.textContent=label(n);
-          tip.style.left=Math.max(4,Math.min(canvas.clientWidth-tip.offsetWidth-4,e.offsetX+12))+'px';
-          tip.style.top=Math.max(2,Math.min(canvas.clientHeight-tip.offsetHeight-2,e.offsetY+12))+'px';
-        }
+        hover(this.hit(e.offsetX,e.offsetY));
       }
     });
     canvas.addEventListener('pointerup',e=>{
       if (this.drag?.id!==e.pointerId) return;
       const click=!this.drag.moved; this.drag=null;
-      if (click) { const n=this.hit(e.offsetX,e.offsetY); if(n) pick(n,true); }
+      if(click)pick(this.hit(e.offsetX,e.offsetY),true);
     });
     canvas.addEventListener('lostpointercapture',()=>{this.drag=null});
-    canvas.addEventListener('pointerleave',()=>{document.querySelector('#hover').hidden=true});
+    canvas.addEventListener('pointerleave',()=>hover(null));
   }
 
   layout() {

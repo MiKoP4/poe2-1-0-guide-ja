@@ -23,12 +23,20 @@ async function init(){
 
   let selected=plan.start;
   const popup=$('jewelPanel');
+  const tip=$('nodeTip');
+  let tipNode=null, pinned=false;
   const map=new TreeMap($('map'),plan,(n,allocate)=>{
+    if(pinned||!n){closeTip();return}
     const socket=n.isJewelSocket&&!n.asc;
     select(n.key,allocate && !(socket && plan.allocated.has(n.key)));
-    if(socket)openJewel();
+    showTip(n,true);
+  },n=>{
+    if(pinned)return;
+    if(n)showTip(n,false);
+    else closeTip();
   });
-  map.onViewportChange=positionJewel;
+  map.onViewportChange=positionTip;
+  $('englishText').addEventListener('toggle',positionTip);
   $('version').textContent='GGG export · '+data.version+' · '+data.commit.slice(0,7);
   $('version').href='https://github.com/grindinggear/poe2-skilltree-export/tree/'+data.commit;
   data.classes.forEach((c,i)=>{if(c.asc.length)$('class').add(option(label(c),i))});
@@ -51,14 +59,14 @@ async function init(){
     button.setAttribute('aria-label',action);
     button.title=action;
   }
-  function positionJewel(){
-    if(popup.hidden)return;
-    const n=plan.nodes.get(selected), canvas=map.canvas;
+  function positionTip(){
+    if(tip.hidden)return;
+    const n=tipNode, canvas=map.canvas;
     const w=canvas.clientWidth,h=canvas.clientHeight;
     const x=(n.px-map.x)*map.scale+w/2, y=(n.py-map.y)*map.scale+h/2;
-    if(x<0||y<0||x>w||y>h){popup.hidden=true;return}
+    if(x<0||y<0||x>w||y>h){closeTip();return}
     const gap=Math.max(10,map.radius(n)+5);
-    const width=popup.offsetWidth,height=popup.offsetHeight;
+    const width=tip.offsetWidth,height=tip.offsetHeight;
     let left=x+gap,top=y-16;
     if(left+width>w-8){
       left=x-gap-width;
@@ -67,13 +75,35 @@ async function init(){
         top=y+gap+height<=h-8?y+gap:y-gap-height;
       }
     }
-    popup.style.left=Math.max(8,Math.min(left,w-width-8))+'px';
-    popup.style.top=Math.max(8,Math.min(top,h-height-8))+'px';
+    tip.style.left=Math.max(8,Math.min(left,w-width-8))+'px';
+    tip.style.top=Math.max(8,Math.min(top,h-height-8))+'px';
   }
-  function openJewel(){
-    popup.hidden=false;
-    $('hover').hidden=true;
-    positionJewel();
+  function closeTip(){
+    tip.hidden=true;
+    popup.hidden=true;
+    tipNode=null;
+    pinned=false;
+  }
+  function showTip(n,pin){
+    if(tipNode!==n){
+      $('name').textContent=n.ja||n.en;
+      $('english').textContent=n.en;
+      $('stats').replaceChildren();
+      $('englishStats').replaceChildren();
+      for(const [en,ja] of n.stats){
+        const jp=document.createElement('p'),eng=document.createElement('p');
+        jp.textContent=ja||en;eng.textContent=en;
+        $('stats').append(jp);$('englishStats').append(eng);
+      }
+      $('englishText').open=false;
+      tip.scrollTop=0;
+    }
+    tipNode=n;
+    pinned=pin;
+    tip.classList.toggle('pinned',pin);
+    tip.hidden=false;
+    popup.hidden=!(pin&&n.isJewelSocket&&!n.asc);
+    positionTip();
   }
   function find(){
     const terms=normalize($('query').value).trim().split(/\s+/).filter(Boolean);
@@ -92,7 +122,7 @@ async function init(){
     map.invalidate();
   }
   function select(key,allocate=false){
-    popup.hidden=true;
+    closeTip();
     selected=key;
     let msg='';
     if(allocate){
@@ -140,15 +170,6 @@ async function init(){
   function render(){
     const n=plan.nodes.get(selected);
     map.selected=selected;
-    $('name').textContent=n?.ja||n?.en||'ノードを選択';
-    $('english').textContent=n?.en||'';
-    $('stats').replaceChildren();
-    for(const [en,ja] of n?.stats||[]){
-      const row=document.createElement('p'), eng=document.createElement('span');
-      row.textContent=ja;eng.className='entry-en';eng.lang='en';eng.textContent=en;row.append(eng);$('stats').append(row);
-    }
-    $('toggle').hidden=!n||!!n.classStartIndex||!!n.isAscendancyStart;
-    $('toggle').textContent=plan.allocated.has(selected)?'割り振りを解除':'最短経路で割り振る';
     $('radiusPanel').hidden=!n||!(n.isJewelSocket||n.isKeystone)||n.asc;
     $('ringLabel').textContent=n?.isKeystone?'小半径を表示':'すべての半径を表示';
     $('rings').checked=previews.has(selected);
@@ -212,22 +233,32 @@ async function init(){
   $('query').oninput=()=>{if($('query').value.trim())sidebar(true);find()};
   $('results').onchange=()=>{
     const n=plan.nodes.get(Number($('results').value));
-    if(n){map.focus(n,.3);select(n.key);if(n.isJewelSocket&&!n.asc)openJewel()}
+    if(n){map.focus(n,.3);select(n.key);showTip(n,true)}
   };
-  $('toggle').onclick=()=>{select(selected,true);if(!$('editJewel').hidden)openJewel()};
+  $('results').onkeydown=e=>{
+    if(e.key!=='Enter'||!$('results').value)return;
+    e.preventDefault();
+    const n=plan.nodes.get(Number($('results').value));
+    select(n.key,!(n.isJewelSocket&&plan.allocated.has(n.key)));
+    showTip(n,true);
+  };
   $('editJewel').onclick=()=>{
     map.focus(plan.nodes.get(selected));
-    openJewel();
+    showTip(plan.nodes.get(selected),true);
     popup.scrollIntoView({block:'nearest'});
     $('closeJewel').focus({preventScroll:true});
   };
-  $('socketAction').onclick=()=>{select(selected,true);openJewel()};
+  $('socketAction').onclick=()=>{select(selected,true);showTip(plan.nodes.get(selected),true)};
   $('closeJewel').onclick=()=>{
-    popup.hidden=true;
+    closeTip();
     ($('sidebar').hidden?$('panelToggle'):$('editJewel')).focus({preventScroll:true});
   };
-  document.addEventListener('pointerdown',e=>{if(!popup.contains(e.target))popup.hidden=true});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!popup.hidden)$('closeJewel').click()});
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&!tip.hidden){
+      if(!popup.hidden)$('closeJewel').click();
+      else closeTip();
+    }
+  });
   $('rings').onchange=()=>{if($('rings').checked)previews.add(selected);else previews.delete(selected);render()};
   $('jewel').onchange=()=>{
     undoStack.push(plan.snapshot());
