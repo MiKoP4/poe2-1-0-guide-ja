@@ -1,17 +1,21 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>パッシブスキルツリー</title><link rel="stylesheet" href="tree.css">
 <main>
-<header><div><h1>パッシブスキルツリー</h1><a id="version" target="_blank" rel="noopener">公式エクスポートを読み込み中…</a></div>
-<div class="points"><strong id="points">0</strong> pt <small id="breakdown">使用ポイント</small></div></header>
 <div class="tools"><label>クラス<select id="class"></select></label><label>アセンダンシー<select id="asc"></select></label>
-<label class="search">ノード・効果を検索<input type="search" id="query" placeholder="例：感電、Shock、ジュエル" autocomplete="off"></label></div>
+<label class="search">ノード・効果を検索<input type="search" id="query" placeholder="例：感電、Shock、ジュエル" autocomplete="off"></label>
+<div class="points"><strong id="points">0</strong> pt <small id="breakdown">使用ポイント</small></div></div>
 <div class="workspace"><section class="map" aria-label="ツリーマップ"><canvas id="map" aria-label="パッシブツリー。キーボードでは検索結果から選択・割り振りできます。"></canvas>
 <div class="maptools"><button id="zoomOut" aria-label="縮小">−</button><button id="zoomIn" aria-label="拡大">＋</button><button id="center">開始位置</button><button id="fit">全体</button></div>
-<div id="hover" hidden></div></section>
-<aside><section id="resultsPanel" hidden><h2 id="count">検索結果</h2><select size="5" id="results" aria-label="検索結果"></select></section>
+<button id="panelToggle" aria-controls="sidebar" aria-expanded="true" aria-label="詳細欄を閉じる" title="詳細欄を閉じる">▶</button>
+<div id="hover" hidden></div>
+<section id="jewelPanel" role="dialog" aria-labelledby="jewelHeading" hidden>
+<div class="jewel-title"><h2 id="jewelHeading">仮想ジュエル</h2><button id="closeJewel" aria-label="閉じる">×</button></div>
+<label>ソケットの装備<select id="jewel"></select></label><label id="paramLabel" hidden><span id="paramName"></span><select id="param"></select></label><p id="jewelNote"></p>
+<button id="socketAction">ソケットを取得</button></section></section>
+<aside id="sidebar"><section id="resultsPanel" hidden><h2 id="count">検索結果</h2><select size="5" id="results" aria-label="検索結果"></select></section>
 <section><h2>ノード詳細</h2><h3 id="name">ノードを選択</h3><div id="english" lang="en"></div><div id="stats"></div><button id="toggle" hidden>割り振る</button><div id="status" role="status"></div></section>
 <section id="radiusPanel" hidden><h2>半径のプレビュー</h2><label class="check"><input type="checkbox" id="rings"><span id="ringLabel"></span></label><div id="legend"></div></section>
-<section id="jewelPanel" hidden><h2>仮想ジュエル</h2><label>ソケットの装備<select id="jewel"></select></label><label id="paramLabel" hidden><span id="paramName"></span><select id="param"></select></label><p id="jewelNote"></p></section>
+<button id="editJewel" aria-haspopup="dialog" aria-controls="jewelPanel" hidden>仮想ジュエルを編集</button>
 <details open><summary>取得ステータス</summary><p id="sumNote"></p><ul id="summary"></ul></details></aside></div>
-<footer>クリックで最短経路を取得。取得済みノードをもう一度クリックすると、接続を失うノードも解除されます。右クリックまたは検索結果の選択で詳細・半径を確認。ドラッグで移動、ホイールで拡大縮小。日本語はPoE2DBの対訳とガイド訳を使用しています。</footer>
+<footer>クリックで最短経路を取得。取得済みソケットをクリックするとジュエルを編集できます。通常ノードをもう一度クリックすると、接続を失うノードも解除されます。右クリックまたは検索結果の選択で詳細・半径を確認。ドラッグで移動、ホイールで拡大縮小。日本語はPoE2DBの対訳とガイド訳を使用しています。 <a id="version" target="_blank" rel="noopener">公式エクスポートを読み込み中…</a></footer>
 </main><script type="module" src="app.mjs"></script></html>

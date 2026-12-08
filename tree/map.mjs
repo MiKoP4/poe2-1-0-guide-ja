@@ -105,6 +105,7 @@ export class TreeMap {
     if(c.width!==Math.round(w*ratio)||c.height!==Math.round(h*ratio)){
       c.width=Math.round(w*ratio);c.height=Math.round(h*ratio);
     }
+    this.onViewportChange?.();
     ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);
     const sx=x=>(x-this.x)*this.scale+w/2, sy=y=>(y-this.y)*this.scale+h/2;
     const active=new Set([...this.plan.allocated,...this.plan.roots(this.plan.allocated)]);

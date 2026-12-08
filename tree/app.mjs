@@ -20,7 +20,13 @@ async function init(){
   const previews=new Set();
   const builds=new Map();
   let selected=plan.start;
-  const map=new TreeMap($('map'),plan,(n,allocate)=>select(n.key,allocate));
+  const popup=$('jewelPanel');
+  const map=new TreeMap($('map'),plan,(n,allocate)=>{
+    const socket=n.isJewelSocket&&!n.asc;
+    select(n.key,allocate && !(socket && plan.allocated.has(n.key)));
+    if(socket)openJewel();
+  });
+  map.onViewportChange=positionJewel;
   $('version').textContent='GGG export · '+data.version+' · '+data.commit.slice(0,7);
   $('version').href='https://github.com/grindinggear/poe2-skilltree-export/tree/'+data.commit;
   data.classes.forEach((c,i)=>{if(c.asc.length)$('class').add(option(label(c),i))});
@@ -34,6 +40,38 @@ async function init(){
   }
   function home(){
     map.focus({px:0,py:0},Math.max(.055,Math.min(.19,map.canvas.clientHeight/5900,map.canvas.clientWidth/6500)));
+  }
+  function sidebar(open){
+    $('sidebar').hidden=!open;
+    const button=$('panelToggle'), action=open?'詳細欄を閉じる':'詳細欄を開く';
+    button.textContent=open?'▶':'◀';
+    button.setAttribute('aria-expanded',String(open));
+    button.setAttribute('aria-label',action);
+    button.title=action;
+  }
+  function positionJewel(){
+    if(popup.hidden)return;
+    const n=plan.nodes.get(selected), canvas=map.canvas;
+    const w=canvas.clientWidth,h=canvas.clientHeight;
+    const x=(n.px-map.x)*map.scale+w/2, y=(n.py-map.y)*map.scale+h/2;
+    if(x<0||y<0||x>w||y>h){popup.hidden=true;return}
+    const gap=Math.max(10,map.radius(n)+5);
+    const width=popup.offsetWidth,height=popup.offsetHeight;
+    let left=x+gap,top=y-16;
+    if(left+width>w-8){
+      left=x-gap-width;
+      if(left<8){
+        left=x-width/2;
+        top=y+gap+height<=h-8?y+gap:y-gap-height;
+      }
+    }
+    popup.style.left=Math.max(8,Math.min(left,w-width-8))+'px';
+    popup.style.top=Math.max(8,Math.min(top,h-height-8))+'px';
+  }
+  function openJewel(){
+    popup.hidden=false;
+    $('hover').hidden=true;
+    positionJewel();
   }
   function find(){
     const terms=normalize($('query').value).trim().split(/\s+/).filter(Boolean);
@@ -52,6 +90,7 @@ async function init(){
     map.invalidate();
   }
   function select(key,allocate=false){
+    popup.hidden=true;
     selected=key;
     let msg='';
     if(allocate){
@@ -64,8 +103,9 @@ async function init(){
   }
   function jewelControls(n){
     const socket=n?.isJewelSocket&&!n.asc;
-    $('jewelPanel').hidden=!socket;
-    if(!socket)return;
+    $('editJewel').hidden=!socket;
+    if(!socket){popup.hidden=true;return}
+    $('socketAction').textContent=plan.allocated.has(n.key)?'ソケットの割り振りを解除':'最短経路でソケットを取得';
     const j=plan.jewels.get(n.key)||{kind:''};
     $('jewel').value=j.kind;
     $('jewel').disabled=!plan.allocated.has(n.key);
@@ -147,9 +187,26 @@ async function init(){
     previews.clear();selected=plan.start;ascOptions();map.layout();home();find();select(selected);
   };
   $('asc').onchange=()=>{plan.setAsc($('asc').value);map.layout();home();find();select(plan.start)};
-  $('query').oninput=find;
-  $('results').onchange=()=>{const k=Number($('results').value);if(plan.nodes.has(k)){map.focus(plan.nodes.get(k),.3);select(k)}};
-  $('toggle').onclick=()=>select(selected,true);
+  $('panelToggle').onclick=()=>sidebar($('sidebar').hidden);
+  $('query').oninput=()=>{if($('query').value.trim())sidebar(true);find()};
+  $('results').onchange=()=>{
+    const n=plan.nodes.get(Number($('results').value));
+    if(n){map.focus(n,.3);select(n.key);if(n.isJewelSocket&&!n.asc)openJewel()}
+  };
+  $('toggle').onclick=()=>{select(selected,true);if(!$('editJewel').hidden)openJewel()};
+  $('editJewel').onclick=()=>{
+    map.focus(plan.nodes.get(selected));
+    openJewel();
+    popup.scrollIntoView({block:'nearest'});
+    $('closeJewel').focus({preventScroll:true});
+  };
+  $('socketAction').onclick=()=>{select(selected,true);openJewel()};
+  $('closeJewel').onclick=()=>{
+    popup.hidden=true;
+    ($('sidebar').hidden?$('panelToggle'):$('editJewel')).focus({preventScroll:true});
+  };
+  document.addEventListener('pointerdown',e=>{if(!popup.contains(e.target))popup.hidden=true});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!popup.hidden)$('closeJewel').click()});
   $('rings').onchange=()=>{if($('rings').checked)previews.add(selected);else previews.delete(selected);render()};
   $('jewel').onchange=()=>{
     const kind=$('jewel').value;
