@@ -28,6 +28,8 @@ python tools/build_tree.py ../poe2-skilltree-export --locales data_us.json data_
 
 ## 半径と集計
 
+公開プレビューでは、下記の0.5基礎半径を0.70倍してからツリー座標に換算する。1.0パッチの効果半径30%減は直線距離に1回適用する。小半径は840、英雄の悲劇は1260になる。虚空より来たると制御された変質は個別名が原文にないため、遠隔割り振りにも同じ変更が及ぶと仮定した。環帯は内外の半径をともに縮め、描画、割り振り、征服範囲の集計に同じ境界を使う。分裂した人格には半径判定がない。将来1.0の実測半径を採用するときは、0.5基準からの換算を置き換える。[GGG公式1.0パッチノート](https://pathofexile2.com/community/post/683)
+
 0.5版のジュエル半径は基礎値の1.2倍をGGG座標で描画する。ソケットでは通常の4段階と制御された変質の8環帯の内外周、キーストーンでは小半径を確認できる。中央に移したアセンダンシーは通常ツリーと別に描画し、ジュエルの対象から外す。[半径定義](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/85a2b8dbe5b4cfe7b9cd13f5b0e7bf61b64f3326/src/Modules/Data.lua) · [距離倍率](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/85a2b8dbe5b4cfe7b9cd13f5b0e7bf61b64f3326/src/Data/Misc.lua)
 
 ステータス欄は取得したパッシブの効果一覧。単一数値の加算効果は同文の値を合計する。複合効果や条件付き効果は文と取得数で示す。英雄の悲劇は征服範囲を示し、シード・指導者依存の変換は集計から除く。制御された変質の耐性ロールは入力対象外。[分裂した人格](https://poe2db.tw/jp/Split_Personality) · [英雄の悲劇](https://poe2db.tw/jp/Heroic_Tragedy) · [虚空より来たる](https://poe2db.tw/jp/From_Nothing) · [制御された変質](https://poe2db.tw/jp/Controlled_Metamorphosis)

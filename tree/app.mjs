@@ -126,9 +126,9 @@ async function init(){
     }
     $('jewelNote').textContent=!plan.allocated.has(n.key)?'ソケットを割り振ると装着できます。':({
       hero:'征服範囲を表示します。シードと指導者で変わる効果は集計対象外です。',
-      void:'選んだキーストーン周囲の小半径で、離れたパッシブを個別に取得できます。',
+      void:'指定キーストーンの小半径内で個別に取得できます。1.0の半径30%減を仮適用しています。',
       split:'選んだ開始地点からもパッシブの経路を伸ばせます。',
-      meta:'選んだ環帯内のパッシブを個別に取得できます。耐性のロールは集計対象外です。'
+      meta:'環帯の内半径・外半径に1.0の30%減を仮適用しています。環帯内のパッシブを個別に取得できます。耐性のロールは集計対象外です。'
     }[j.kind]||'装着するジュエルを選択してください。');
   }
   function starts(){return [...plan.nodes.values()].filter(n=>n.classStartIndex)}
@@ -165,8 +165,9 @@ async function init(){
     for(const [k,j] of plan.jewels){
       if(j.kind==='void')map.rings.push([j.target,baseRadii[0],'#72e6d5']);
       if(j.kind==='hero'){
-        map.rings.push([k,1500,'#ff9d73']);
-        for(const id of plan.allocated)if(id!==k && plan.inRange(plan.nodes.get(id),k,0,1500))conquered.add(id);
+        const radius=baseRadii[3];
+        map.rings.push([k,radius,'#ff9d73']);
+        for(const id of plan.allocated)if(id!==k && plan.inRange(plan.nodes.get(id),k,0,radius))conquered.add(id);
       }
       if(j.kind==='meta')for(const r of ringBands[j.band])map.rings.push([k,r,'#dc9cff']);
     }

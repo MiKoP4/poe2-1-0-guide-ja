@@ -1,6 +1,9 @@
 export const radiusScale = 1.2;
-export const baseRadii = [1000, 1150, 1300, 1500];
-export const ringBands = [[650,950],[800,1100],[950,1250],[1100,1400],[1250,1550],[1400,1700],[1650,1950],[1800,2100]];
+// GGG 1.0, post 683: apply the reduction once to the fixed 0.5 jewel radii.
+const patchRadius = radius => radius * 7 / 10;
+export const baseRadii = [1000, 1150, 1300, 1500].map(patchRadius);
+export const ringBands = [[650,950],[800,1100],[950,1250],[1100,1400],[1250,1550],[1400,1700],[1650,1950],[1800,2100]]
+  .map(band => band.map(patchRadius));
 export const label = n => [n.ja, n.en].filter(Boolean).join(' / ');
 
 export class Planner {
