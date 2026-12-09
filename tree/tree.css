@@ -32,3 +32,13 @@ small,.entry-en{color:#afa99f;font-size:12px}
 #closeJewel{font-size:18px;line-height:1;padding:3px 7px}
 #jewelNote{margin:8px 0}#socketAction{font-size:12px}#editJewel{margin:8px 14px}
 @media(max-width:720px){.tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px}.tools .search{grid-column:1}.points{justify-content:end;gap:3px;flex-wrap:wrap}.workspace{display:block;height:auto}.map{height:56dvh;min-height:290px}.workspace:has(#sidebar[hidden]) .map{height:74dvh}aside{border:0;overflow:visible}.maptools{left:6px;bottom:6px}main{padding:3px 0}.tools select{width:100%}}
+
+.tree-window main{height:100dvh;max-width:none;padding:0;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.tree-window footer{display:none}
+.tree-window .tools{padding:4px}
+.tree-window .workspace{height:auto;min-height:0;grid-template-rows:minmax(0,1fr)}
+@media(max-width:720px){
+  .tree-window .workspace{display:flex;flex-direction:column}
+  .tree-window .workspace .map{flex:1;min-height:0;height:auto}
+  .tree-window aside{max-height:32%;overflow:auto}
+}

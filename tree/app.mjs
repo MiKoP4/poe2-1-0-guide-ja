@@ -2,6 +2,20 @@ import {Planner, label, summary, baseRadii, ringBands} from './model.mjs';
 import {TreeMap} from './map.mjs';
 
 const $=id=>document.getElementById(id);
+const windowToggle=$('windowToggle');
+function setWindowView(expanded){
+  document.documentElement.classList.toggle('tree-window',expanded);
+  window.frameElement?.classList.toggle('tree-window',expanded);
+  windowToggle.setAttribute('aria-pressed',String(expanded));
+  windowToggle.textContent=expanded?'元の表示に戻す':'ウィンドウ全体に表示';
+}
+windowToggle.onclick=()=>setWindowView(windowToggle.getAttribute('aria-pressed')==='false');
+window.addEventListener('keydown',event=>{
+  if(event.key==='Escape' && windowToggle.getAttribute('aria-pressed')==='true'){
+    setWindowView(false);
+    windowToggle.focus();
+  }
+});
 const option=(text,value)=>new Option(text,value);
 const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
 const colors=['#79d6e3','#9bcb91','#e9ba75','#d698cd'];
