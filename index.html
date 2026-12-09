@@ -112,15 +112,13 @@ a.db-term:hover,a.db-term:focus-visible{color:#f3d292}
 #Ascendancy h2,#Ascendancy h3{font:500 1.6rem/1.45 "Yu Mincho",serif;color:#f0dbb6;margin:0}
 #Ascendancy h3{font-size:1.25rem;border-bottom:1px solid #615043;padding-bottom:.45rem;margin-bottom:.8rem}
 .asc-help{margin:.4rem 0 1.3rem;color:#c6c1b9;font-size:.9rem}
-.asc-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.2rem,3vw,2.7rem)}
+.asc-groups{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(1.2rem,3vw,2.7rem)}
 .asc-groups figure{margin:0 0 1.2rem}
 .asc-groups figcaption{margin-top:.3rem;color:#d9c6a9;font-size:.92rem}
-.asc-assassin{grid-column:1/-1}
-.asc-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,28rem),1fr));gap:0 clamp(1.2rem,3vw,2.7rem)}
+.asc-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(1.2rem,3vw,2.7rem)}
 .asc-image{display:block;cursor:zoom-in;border:1px solid #584a3b;background:#141414}
 .asc-image:hover{border-color:#daaa78}
 .asc-image img{display:block;width:100%;height:auto}
-@media(max-width:720px){.asc-groups{grid-template-columns:1fr}}
 html:has(#ascendancy-viewer[open]){overflow:hidden}
 #ascendancy-viewer{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#080808;color:inherit;overflow:hidden;overscroll-behavior:contain;touch-action:none;user-select:none;cursor:grab}
 #ascendancy-viewer[open]{display:grid;place-items:center;grid-template: minmax(0,1fr) / minmax(0,1fr)}
@@ -160,36 +158,40 @@ html:has(#ascendancy-viewer[open]){overflow:hidden}
   <div class="asc-groups">
     <section aria-labelledby="asc-knight">
       <h3 id="asc-knight">ナイト</h3>
-      <figure>
-        <a class="asc-image" href="images/ascendancy/knight-passives-ja.png" aria-haspopup="dialog" aria-label="ナイトのパッシブ、解放者の戦車と従者召喚の和訳図を拡大表示">
-          <img src="images/ascendancy/knight-passives-ja.webp" width="3840" height="2160" loading="lazy" decoding="async" alt="ナイトのパッシブ、解放者の戦車と従者召喚の和訳図">
-        </a>
-        <figcaption>パッシブ・解放者の戦車・従者召喚</figcaption>
-      </figure>
-      <figure>
-        <a class="asc-image" href="images/ascendancy/knight-standards-ja.png" aria-haspopup="dialog" aria-label="ナイトが選べる5種類の軍旗と効果の和訳図を拡大表示">
-          <img src="images/ascendancy/knight-standards-ja.webp" width="3840" height="2160" loading="lazy" decoding="async" alt="ナイトが選べる5種類の軍旗と効果の和訳図">
-        </a>
-        <figcaption>5種類の軍旗とその効果</figcaption>
-      </figure>
+      <div class="asc-pair">
+        <figure>
+          <a class="asc-image" href="images/ascendancy/knight-passives-ja.png" aria-haspopup="dialog" aria-label="ナイトのパッシブ、解放者の戦車と従者召喚の和訳図を拡大表示">
+            <img src="images/ascendancy/knight-passives-ja.webp" width="3840" height="2160" loading="lazy" decoding="async" alt="ナイトのパッシブ、解放者の戦車と従者召喚の和訳図">
+          </a>
+          <figcaption>パッシブ・解放者の戦車・従者召喚</figcaption>
+        </figure>
+        <figure>
+          <a class="asc-image" href="images/ascendancy/knight-standards-ja.png" aria-haspopup="dialog" aria-label="ナイトが選べる5種類の軍旗と効果の和訳図を拡大表示">
+            <img src="images/ascendancy/knight-standards-ja.webp" width="3840" height="2160" loading="lazy" decoding="async" alt="ナイトが選べる5種類の軍旗と効果の和訳図">
+          </a>
+          <figcaption>5種類の軍旗とその効果</figcaption>
+        </figure>
+      </div>
     </section>
     <section aria-labelledby="asc-infiltrator">
       <h3 id="asc-infiltrator">インフィルトレーター</h3>
-      <figure>
-        <a class="asc-image" href="images/ascendancy/infiltrator-part1-ja.png" aria-haspopup="dialog" aria-label="インフィルトレーターの盲目・シェード・神経毒の効果を拡大表示">
-          <img src="images/ascendancy/infiltrator-part1-ja.webp" width="3840" height="2160" loading="lazy" decoding="async" alt="盗まれた視界、熟練の計画、完全犯罪、マリガロの工房などの効果を示すインフィルトレーターのツリー">
-        </a>
-        <figcaption>盗まれた視界・スケープゴート・神経毒</figcaption>
-      </figure>
-      <figure>
-        <a class="asc-image" href="images/ascendancy/infiltrator-part2-ja.png" aria-haspopup="dialog" aria-label="インフィルトレーターのグランドハイストと強奪の報酬を拡大表示">
-          <img src="images/ascendancy/infiltrator-part2-ja.webp" width="3840" height="2160" loading="lazy" decoding="async" alt="グランドハイストの報酬3種、ダートトラップ、カディガンの鍛冶場で得るルーンワードと選択スキルの和訳図">
-        </a>
-        <figcaption>グランドハイストの報酬・ダートトラップ・ルーンワード</figcaption>
-      </figure>
+      <div class="asc-pair">
+        <figure>
+          <a class="asc-image" href="images/ascendancy/infiltrator-part1-ja.png" aria-haspopup="dialog" aria-label="インフィルトレーターの盲目・シェード・神経毒の効果を拡大表示">
+            <img src="images/ascendancy/infiltrator-part1-ja.webp" width="3840" height="2160" loading="lazy" decoding="async" alt="盗まれた視界、熟練の計画、完全犯罪、マリガロの工房などの効果を示すインフィルトレーターのツリー">
+          </a>
+          <figcaption>盗まれた視界・スケープゴート・神経毒</figcaption>
+        </figure>
+        <figure>
+          <a class="asc-image" href="images/ascendancy/infiltrator-part2-ja.png" aria-haspopup="dialog" aria-label="インフィルトレーターのグランドハイストと強奪の報酬を拡大表示">
+            <img src="images/ascendancy/infiltrator-part2-ja.webp" width="3840" height="2160" loading="lazy" decoding="async" alt="グランドハイストの報酬3種、ダートトラップ、カディガンの鍛冶場で得るルーンワードと選択スキルの和訳図">
+          </a>
+          <figcaption>グランドハイストの報酬・ダートトラップ・ルーンワード</figcaption>
+        </figure>
+      </div>
       <p class="asc-help"><a href="https://pathofexile2.com/community/post/683">GGG公式パッチノートの掲載図</a>を独自に和訳。スキル名・ノード名には仮訳を含みます。</p>
     </section>
-    <section class="asc-assassin" aria-labelledby="asc-assassin">
+    <section aria-labelledby="asc-assassin">
       <h3 id="asc-assassin">アサシン</h3>
       <div class="asc-pair">
         <figure>
