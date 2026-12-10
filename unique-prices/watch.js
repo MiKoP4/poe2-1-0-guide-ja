@@ -45,27 +45,22 @@ function historyChart(currency, points) {
   return figure;
 }
 
-function field(label, value) {
-  const list = element("dl");
-  const description = element("dd");
-  description.append(value);
-  list.append(element("dt", label), description);
-  return list;
-}
-
 function renderItem(item) {
-  const article = element("article");
-  article.id = item.id;
-  const name = element("div");
-  name.className = "name";
-  name.append(element("h2", item.name), element("small", item.alias));
+  const group = element("tbody");
+  group.id = item.id;
+  const row = group.insertRow();
+  const name = element("th");
+  name.scope = "row";
+  name.append(element("span", item.name), element("small", item.alias));
+  row.append(name);
   const points = item.observations.map(p => ({...p, time: Date.parse(p.observedAt)}));
   if (points.some(p => !Number.isFinite(p.time) || !Number.isFinite(p.amount) || p.amount < 0 || !p.currency)) {
     throw new Error("Invalid price observation");
   }
   points.sort((a, b) => a.time - b.time);
   const latest = points.at(-1);
-  const price = element("div", latest ? `${latest.amount} ${latest.currency}` : "未観測");
+  const price = row.insertCell();
+  price.textContent = latest ? `${latest.amount} ${latest.currency}` : "未観測";
   if (latest) price.append(element("small", `${dateTime.format(latest.time)} JST`));
   let trade = "未設定";
   if (item.tradeUrl) {
@@ -75,10 +70,21 @@ function renderItem(item) {
       trade.href = url.href;
     }
   }
-  const history = element("details");
-  const toggle = element("summary", "価格グラフ");
+  row.insertCell().append(trade);
+  const toggle = element("button", "グラフ");
+  row.insertCell().append(toggle);
+  const historyRow = group.insertRow();
+  historyRow.hidden = true;
+  historyRow.id = `history-${item.id}`;
+  const history = historyRow.insertCell();
+  history.colSpan = 4;
   toggle.setAttribute("aria-label", `${item.name}の価格グラフ`);
-  history.append(toggle);
+  toggle.setAttribute("aria-controls", historyRow.id);
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.addEventListener("click", () => {
+    historyRow.hidden = !historyRow.hidden;
+    toggle.setAttribute("aria-expanded", String(!historyRow.hidden));
+  });
   const groups = new Map();
   for (const point of points) {
     if (!groups.has(point.currency)) groups.set(point.currency, []);
@@ -86,8 +92,7 @@ function renderItem(item) {
   }
   for (const [currency, group] of groups) history.append(historyChart(currency, group));
   if (!points.length) history.append(element("p", "観測データが入ると、ここに価格推移が表示されます。"));
-  article.append(name, field("最新出品価格", price), field("公式トレード", trade), history);
-  return article;
+  return group;
 }
 
 const status = document.getElementById("status");
@@ -95,7 +100,9 @@ try {
   const response = await fetch("./data.json", {cache: "no-cache"});
   if (!response.ok) throw new Error(String(response.status));
   const {league, items} = await response.json();
-  document.getElementById("items").replaceChildren(...items.map(renderItem));
+  const table = document.getElementById("items");
+  table.append(...items.map(renderItem));
+  table.hidden = false;
   document.getElementById("league").textContent = league || "1.0 リーグ · 観測開始前";
   status.hidden = true;
 } catch {

@@ -17,7 +17,14 @@
     </header>
     <p id="status" role="status">監視リストを読み込み中…</p>
     <noscript>監視リストの表示には JavaScript を有効にしてください。</noscript>
-    <section id="items" aria-label="監視対象"></section>
+    <table id="items" aria-label="ユニーク価格の監視リスト" hidden>
+      <thead><tr>
+        <th scope="col">装備名</th>
+        <th scope="col">最新出品価格</th>
+        <th scope="col">公式トレード</th>
+        <th scope="col">価格推移</th>
+      </tr></thead>
+    </table>
   </main>
 </body>
 </html>
