@@ -1,0 +1,27 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #151413; color: #e6ddcf; font: 15px/1.6 "Yu Gothic", Meiryo, sans-serif; }
+main { max-width: 960px; margin: auto; padding: clamp(20px, 5vw, 54px) clamp(16px, 4vw, 42px); }
+a, summary { color: #dcb890; text-underline-offset: .25em; }
+:focus-visible { outline: 2px solid #ffe0a3; outline-offset: 3px; }
+header { padding: 24px 0 16px; border-bottom: 1px solid #665343; }
+h1, h2 { font-family: Georgia, "Yu Mincho", serif; font-weight: 500; }
+h1 { font-size: clamp(25px, 4.5vw, 40px); margin: 0; }
+header p { margin: .4em 0 0; color: #c8bbac; }
+article { display: grid; grid-template-columns: minmax(12em, 1.3fr) 1fr 1fr; gap: 8px 16px; align-items: start; padding: 18px 0; border-bottom: 1px solid #473d34; }
+h2, dl, dd, figure { margin: 0; }
+h2 { color: #f0cfad; font-size: 1.22rem; }
+small, dt, figcaption { display: block; color: #bcb1a4; font-size: .82rem; }
+details { grid-column: 1 / -1; }
+summary { cursor: pointer; width: fit-content; }
+details p { color: #bcb1a4; margin-bottom: 0; }
+figure { max-width: 640px; margin-top: 12px; padding: 12px; border: 1px solid #473d34; }
+svg { display: block; width: 100%; height: auto; }
+.axis { fill: none; stroke: #796c5d; }
+.series { fill: none; stroke: #dfaa76; stroke-width: 2; }
+circle { fill: #f0c99e; }
+text { fill: #c9bcae; font: 12px sans-serif; }
+.range { display: flex; justify-content: space-between; gap: 8px; font-size: .8rem; color: #c9bcae; }
+@media (max-width: 600px) {
+  article { grid-template-columns: 1fr 1fr; }
+  .name { grid-column: 1 / -1; }
+}
