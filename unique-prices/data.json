@@ -28,6 +28,13 @@
       "alias": "オロの生贄",
       "tradeUrl": null,
       "observations": []
+    },
+    {
+      "id": "hinekoras-sight",
+      "name": "ヒネコラの視界",
+      "alias": "星のアミュレット",
+      "tradeUrl": null,
+      "observations": []
     }
   ]
 }
