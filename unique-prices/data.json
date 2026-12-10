@@ -35,6 +35,13 @@
       "alias": "星のアミュレット",
       "tradeUrl": null,
       "observations": []
+    },
+    {
+      "id": "belmunds-bane",
+      "name": "ベルムンドの災い",
+      "alias": "Belmund’s Bane",
+      "tradeUrl": null,
+      "observations": []
     }
   ]
 }
