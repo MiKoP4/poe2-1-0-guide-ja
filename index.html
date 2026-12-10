@@ -115,6 +115,12 @@ a.db-term:hover,a.db-term:focus-visible{color:#f3d292}
 .asc-groups{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(1.2rem,3vw,2.7rem)}
 .asc-groups figure{margin:0 0 1.2rem}
 .asc-groups figcaption{margin-top:.3rem;color:#d9c6a9;font-size:.92rem}
+#asc-assassin-coins h4{margin:.4rem 0;color:#f0dbb6;font-size:1.1rem}
+#asc-assassin-coins dl{margin:0}
+#asc-assassin-coins dl>div{display:grid;grid-template-columns:minmax(9rem,24%) 1fr;gap:.25rem 1rem;padding:.55rem 0;border-top:1px solid #584a3b}
+#asc-assassin-coins dt{color:#f0dbb6;font-weight:600}
+#asc-assassin-coins dd{margin:0}
+@media(max-width:620px){#asc-assassin-coins dl>div{grid-template-columns:1fr}}
 .asc-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(1.2rem,3vw,2.7rem)}
 .asc-image{display:block;cursor:zoom-in;border:1px solid #584a3b;background:#141414}
 .asc-image:hover{border-color:#daaa78}
@@ -220,6 +226,18 @@ html:has(#tree:not([hidden]) iframe.tree-window){overflow:hidden}
           </a>
           <figcaption>ブラッドストーカー・暗殺者の呪印・ダークネス</figcaption>
         </figure>
+      </div>
+      <div id="asc-assassin-coins">
+        <h4>プロスペロのコイン</h4>
+        <p>「プロスペロの刃」を取得すると、ユニークボスを倒したときにコインがドロップし、最大2枚まで装備できる。以下は投稿で確認できる5種類・6通りの効果例。すべてコラプト済み。<a href="https://x.com/PoE_Ringo/status/2130824559029096959">出典：PoE_Ringoの投稿（画像7枚）</a></p>
+        <dl>
+          <div><dt lang="en">Reaper</dt><dd>ステルスに入ると全パワーチャージを消費し、その数だけリーパーズタッチを獲得する。ステルス中の移動スピードが4%増加する。</dd></div>
+          <div><dt lang="en">Shademaster</dt><dd>シェードの上限が1増える。シェードで与えるダメージが19%増加する。</dd></div>
+          <div><dt lang="en">Bullseye</dt><dd>クリティカルヒット率が9%増加する。敵に付いた呪印を消費すると、その敵にクリティカルウィークネスを3スタック付与する。</dd></div>
+          <div><dt><span lang="en">Penetrate</span>（例1）</dt><dd>クリティカルヒット率が6%増加する。武器を使うアタックに、その武器の命中力の10%に等しい物理ダメージを追加する。</dd></div>
+          <div><dt><span lang="en">Penetrate</span>（例2）</dt><dd>ダメージの4%を追加雷ダメージとして獲得する。武器を使うアタックに、その武器の命中力の9%に等しい物理ダメージを追加する。</dd></div>
+          <div><dt lang="en">Unnamed Heartwood</dt><dd>召喚できるトーテムの最大数が1増える。ステルス中の移動スピードが5%増加する。</dd></div>
+        </dl>
       </div>
     </section>
   </div>
