@@ -17,9 +17,9 @@ function svgNode(tag, attributes, text) {
 }
 
 // data.json holds one league. Each observation is {observedAt: ISO 8601 with offset, amount: number, currency: string}.
-function historyChart(currency, points) {
+function historyChart(currency, points, priceLabel) {
   const figure = element("figure");
-  const caption = element("figcaption", `出品価格（${currency}） · ${points.length}件 · 日本時間`);
+  const caption = element("figcaption", `${priceLabel}（${currency}） · ${points.length}件 · 日本時間`);
   const svg = svgNode("svg", {viewBox: "0 0 480 120", role: "img", "aria-label": caption.textContent});
   const first = points[0].time;
   const last = points.at(-1).time;
@@ -60,13 +60,33 @@ function renderItem(item) {
   points.sort((a, b) => a.time - b.time);
   const latest = points.at(-1);
   const price = row.insertCell();
-  price.textContent = latest ? `${latest.amount} ${latest.currency}` : "未観測";
-  if (latest) price.append(element("small", `${dateTime.format(latest.time)} JST`));
+  const check = item.lastCheck;
+  const statusLabel = {no_trades: "取引なし", no_listings: "出品なし"}[check?.status];
+  const priceLabel = item.exchangeItem ? "交換相場（1時間の取引量比）" : "即時購入の最安出品";
+  price.textContent = statusLabel || (latest ? `${latest.amount} ${latest.currency}` : "未観測");
+  const checkedAt = check ? Date.parse(check.at) : latest?.time;
+  if (Number.isFinite(checkedAt)) {
+    const time = dateTime.format(checkedAt);
+    price.title = `${priceLabel} · ${time} JST`;
+    if (!statusLabel) {
+      const timestamp = element("small", time + " JST");
+      timestamp.className = "observed-at";
+      price.append(timestamp);
+    }
+  }
   let trade = "未設定";
-  if (item.tradeUrl) {
+  if (item.exchangeItem && item.exchangeUrl) {
+    const url = new URL(item.exchangeUrl);
+    if (url.origin === "https://web.poecdn.com" && /^\/api\/currency-exchange\/poe2\/\d+$/.test(url.pathname)) {
+      trade = element("a", "交換");
+      trade.title = "公式カレンシー交換の時間集計";
+      trade.href = url.href;
+    }
+  } else if (item.tradeUrl) {
     const url = new URL(item.tradeUrl);
     if (url.protocol === "https:" && /^(?:www\.|jp\.)?pathofexile\.com$/.test(url.hostname) && url.pathname.startsWith("/trade2/")) {
-      trade = element("a", "出品を見る ↗");
+      trade = element("a", "出品");
+      trade.title = "公式トレードの即時購入出品";
       trade.href = url.href;
     }
   }
@@ -90,8 +110,9 @@ function renderItem(item) {
     if (!groups.has(point.currency)) groups.set(point.currency, []);
     groups.get(point.currency).push(point);
   }
-  for (const [currency, group] of groups) history.append(historyChart(currency, group));
-  if (!points.length) history.append(element("p", "観測データが入ると、ここに価格推移が表示されます。"));
+  for (const [currency, group] of groups) history.append(historyChart(currency, group, priceLabel));
+  if (statusLabel) history.append(element("p", `${dateTime.format(checkedAt)} JST${item.exchangeItem ? " 終了の1時間" : " 確認"} · ${statusLabel}`));
+  if (!points.length && !statusLabel) history.append(element("p", "観測データが入ると、ここに価格推移が表示されます。"));
   return group;
 }
 

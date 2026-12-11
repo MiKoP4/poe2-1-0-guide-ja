@@ -26,12 +26,14 @@ text { fill: #c9bcae; font: 12px sans-serif; }
 .range { display: flex; justify-content: space-between; gap: 8px; font-size: .8rem; color: #c9bcae; }
 @media (max-width: 700px) {
   main { padding: 10px; }
-  th, td { padding: 5px 4px; }
+  th, td { padding: 4px; }
   thead, button { font-size: .75rem; }
   tbody { font-size: .85rem; }
   tbody th span { font-size: .92rem; }
   small { display: block; margin: 0; font-size: .72rem; }
   button { white-space: nowrap; padding: 4px 6px; }
+  .observed-at { display: none; }
+  td a { white-space: nowrap; }
 }
 @media (max-width: 390px) {
   thead th:first-child { width: 48%; }
