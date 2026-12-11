@@ -32,6 +32,7 @@ async function init(){
   if(!response.ok)throw Error('HTTP '+response.status);
   const data=await response.json();
   const plan=new Planner(data);
+  plan.showUnseenPath=$('showUnseenPath').checked;
   const previews=new Set();
   const builds=new Map();
   let undoStack=[];
@@ -136,7 +137,7 @@ async function init(){
     const terms=normalize($('query').value).trim().split(/\s+/).filter(Boolean);
     map.matches.clear();
     const list=document.createDocumentFragment();
-    if(terms.length)for(const n of plan.nodes.values()){
+    if(terms.length)for(const n of map.visibleNodes){
       const hay=normalize([markers(n),label(n),...n.stats.flat()].join(' '));
       if(terms.every(t=>hay.includes(t))){
         map.matches.add(n.key);list.append(option(label(n)+' · '+n.key,n.key));
@@ -326,6 +327,12 @@ async function init(){
   });
   $('rings').onchange=()=>{if($('rings').checked)previews.add(selected);else previews.delete(selected);render()};
   $('allKeystoneRings').onchange=render;
+  $('showUnseenPath').onchange=()=>{
+    plan.showUnseenPath=$('showUnseenPath').checked;
+    if(tipNode&&!plan.visible(tipNode))closeTip();
+    map.layout();
+    find();
+  };
   $('jewel').onchange=()=>{
     undoStack.push(historyState());
     const kind=$('jewel').value;
@@ -348,7 +355,7 @@ async function init(){
   };
   $('zoomIn').onclick=()=>map.zoom(1.5);$('zoomOut').onclick=()=>map.zoom(1/1.5);$('center').onclick=home;
   $('fit').onclick=()=>{
-    const nodes=[...plan.nodes.values()],xs=nodes.map(n=>n.px),ys=nodes.map(n=>n.py);
+    const nodes=map.visibleNodes,xs=nodes.map(n=>n.px),ys=nodes.map(n=>n.py);
     const left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys);
     map.focus({px:(left+right)/2,py:(top+bottom)/2},Math.min(map.canvas.clientWidth/(right-left),map.canvas.clientHeight/(bottom-top))*.95);
   };

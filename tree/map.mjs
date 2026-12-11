@@ -46,7 +46,8 @@ export class TreeMap {
   }
 
   layout() {
-    const asc=[...this.plan.nodes.values()].filter(n=>n.asc);
+    this.visibleNodes=[...this.plan.nodes.values()].filter(n=>this.plan.visible(n));
+    const asc=this.visibleNodes.filter(n=>n.asc);
     const xs=asc.map(n=>n.x), ys=asc.map(n=>n.y);
     this.ax=(Math.min(...xs)+Math.max(...xs))/2;
     this.ay=(Math.min(...ys)+Math.max(...ys))/2;
@@ -81,7 +82,7 @@ export class TreeMap {
 
   hit(x,y){
     let best, distance=Infinity;
-    for(const n of this.plan.nodes.values()){
+    for(const n of this.visibleNodes){
       const dx=(n.px-this.x)*this.scale+this.canvas.clientWidth/2-x;
       const dy=(n.py-this.y)*this.scale+this.canvas.clientHeight/2-y;
       const d=Math.hypot(dx,dy);
@@ -103,7 +104,9 @@ export class TreeMap {
     const active=new Set([...this.plan.allocated,...this.plan.roots(this.plan.allocated)]);
     const circle=(x,y,r)=>{ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2)};
     for(const [u,v,cx,cy] of this.plan.edges){
-      const a=this.plan.nodes.get(u),b=this.plan.nodes.get(v),x=sx(a.px),y=sy(a.py),ex=sx(b.px),ey=sy(b.py);
+      const a=this.plan.nodes.get(u),b=this.plan.nodes.get(v);
+      if(!this.plan.visible(a)||!this.plan.visible(b))continue;
+      const x=sx(a.px),y=sy(a.py),ex=sx(b.px),ey=sy(b.py);
       if(Math.max(x,ex)<-100||Math.max(y,ey)<-100||Math.min(x,ex)>w+100||Math.min(y,ey)>h+100)continue;
       const lit=active.has(u)&&active.has(v);
       ctx.strokeStyle=lit?'#eac57e':a.asc?'#725947':'#494c4b';ctx.lineWidth=lit?2.6:1.1;
@@ -123,7 +126,7 @@ export class TreeMap {
       ctx.strokeStyle=color;ctx.lineWidth=1.6;ctx.stroke();
       if(style){ctx.setLineDash([]);ctx.lineCap='butt'}
     }
-    for(const n of this.plan.nodes.values()){
+    for(const n of this.visibleNodes){
       const x=sx(n.px),y=sy(n.py),r=this.radius(n);
       if(x < -r || y < -r || x>w+r || y>h+r)continue;
       const lit=active.has(n.key),jewel=this.plan.jewels.has(n.key);

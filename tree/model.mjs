@@ -6,6 +6,7 @@ export const label = n => [n.ja, n.en].filter(Boolean).join(' / ');
 export class Planner {
   constructor(data) {
     this.data = data;
+    this.showUnseenPath = true;
     this.allocated = new Set();
     this.jewels = new Map();
     this.choices = new Map();
@@ -72,6 +73,10 @@ export class Planner {
     return new Set(roots);
   }
 
+  visible(n) {
+    return this.showUnseenPath || !n.unlockConstraint?.nodes.includes(5571);
+  }
+
   unlocked(n, reached) {
     const rule = n.unlockConstraint;
     return !rule || ((!rule.ascendancy || rule.ascendancy === this.ascId) && rule.nodes.every(id => reached.has(id) || [...this.choices].some(([key,effect]) => effect === id && reached.has(key))));
@@ -129,7 +134,7 @@ export class Planner {
 
   path(key) {
     const target = this.nodes.get(key);
-    if (!target || target.classStartIndex || target.isAscendancyStart || !this.unlocked(target,this.allocated)) return [];
+    if (!target || !this.visible(target) || target.classStartIndex || target.isAscendancyStart || !this.unlocked(target,this.allocated)) return [];
     if (this.remote(target,this.allocated)) return [key];
     const queue = [...this.connected(this.allocated)];
     const prev = new Map(queue.map(k => [k,null]));
@@ -138,7 +143,7 @@ export class Planner {
       if (n.asc !== target.asc) continue;
       for (const k of n.links) {
         const m = this.nodes.get(k);
-        if (prev.has(k) || m.classStartIndex || !this.unlocked(m,this.allocated)) continue;
+        if (prev.has(k) || m.classStartIndex || !this.visible(m) || !this.unlocked(m,this.allocated)) continue;
         prev.set(k,n.key);
         if (k === key) {
           const route = [];
