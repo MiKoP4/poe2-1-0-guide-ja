@@ -115,12 +115,13 @@ export class TreeMap {
       }else ctx.lineTo(ex,ey);
       ctx.stroke();
     }
-    for(const [key,r,color,shared] of this.rings){
+    for(const [key,r,color,style] of this.rings){
       const n=this.plan.nodes.get(key);if(!n)continue;
       circle(sx(n.px),sy(n.py),r*radiusScale*this.scale);
-      if(shared)ctx.setLineDash([6,6]);
+      if(style==='dotted'){ctx.lineCap='round';ctx.setLineDash([0,5])}
+      if(style==='dashed')ctx.setLineDash([6,6]);
       ctx.strokeStyle=color;ctx.lineWidth=1.6;ctx.stroke();
-      if(shared)ctx.setLineDash([]);
+      if(style){ctx.setLineDash([]);ctx.lineCap='butt'}
     }
     for(const n of this.plan.nodes.values()){
       const x=sx(n.px),y=sy(n.py),r=this.radius(n);

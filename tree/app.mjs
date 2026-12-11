@@ -221,24 +221,29 @@ async function init(){
     }
     jewelControls(n);
     map.rings=[];
+    const showAllKeystones=$('allKeystoneRings').checked;
+    const keystoneRings=new Map();
+    if(showAllKeystones){
+      for(const k of plan.nodes.values())if(k.isKeystone)keystoneRings.set(k.key,colors[0]);
+    }
     for(const k of previews){
       const p=plan.nodes.get(k);if(!p)continue;
-      (p.isKeystone?[baseRadii[0]]:baseRadii).forEach((r,i)=>map.rings.push([k,r,colors[i]]));
-      if(!p.isKeystone){
-        const drawn=new Set(baseRadii);
-        ringBands.forEach((pair,i)=>{
-          for(const r of pair){
-            // A dashed second colour leaves both bands visible on a shared boundary.
-            map.rings.push([k,r,bandColors[i],drawn.has(r)]);
-            drawn.add(r);
-          }
-        });
-      }
+      if(p.isKeystone){keystoneRings.set(k,colors[0]);continue}
+      baseRadii.forEach((r,i)=>map.rings.push([k,r,colors[i]]));
+      const drawn=new Set(baseRadii);
+      ringBands.forEach((pair,i)=>{
+        for(const r of pair){
+          // A dashed second colour leaves both bands visible on a shared boundary.
+          map.rings.push([k,r,bandColors[i],drawn.has(r)?'dashed':undefined]);
+          drawn.add(r);
+        }
+      });
     }
     for(const [k,j] of plan.jewels){
-      if(j.kind==='void')map.rings.push([j.target,baseRadii[0],'#72e6d5']);
+      if(j.kind==='void')keystoneRings.set(j.target,'#72e6d5');
       if(j.kind==='meta'&&!previews.has(k))for(const r of ringBands[j.band])map.rings.push([k,r,bandColors[j.band]]);
     }
+    for(const [key,color] of keystoneRings)map.rings.push([key,baseRadii[0],color,showAllKeystones?'dotted':undefined]);
     $('undo').disabled=!undoStack.length;
     $('reset').disabled=!plan.allocated.size&&!previews.size;
     const points=plan.points();
@@ -318,6 +323,7 @@ async function init(){
     }
   });
   $('rings').onchange=()=>{if($('rings').checked)previews.add(selected);else previews.delete(selected);render()};
+  $('allKeystoneRings').onchange=render;
   $('jewel').onchange=()=>{
     undoStack.push(plan.snapshot());
     const kind=$('jewel').value;
