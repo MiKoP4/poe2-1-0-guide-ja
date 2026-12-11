@@ -17,15 +17,15 @@
     },
     {
       "id": "hiltless",
-      "name": "Hiltless",
-      "alias": "柄無し",
+      "name": "柄無し",
+      "alias": "Hiltless",
       "tradeUrl": null,
       "observations": []
     },
     {
       "id": "oros-sacrifice",
-      "name": "Oro’s Sacrifice",
-      "alias": "オロの生贄",
+      "name": "オロの生贄",
+      "alias": "Oro’s Sacrifice",
       "tradeUrl": null,
       "observations": []
     },
@@ -59,15 +59,15 @@
     },
     {
       "id": "blood-price",
-      "name": "Blood Price",
-      "alias": "Fierce Greathelm",
+      "name": "血の対価",
+      "alias": "獰猛なグレートヘルム",
       "tradeUrl": null,
       "observations": []
     },
     {
       "id": "bursting-decay",
-      "name": "Bursting Decay",
-      "alias": "溢れる腐敗",
+      "name": "溢れる腐敗",
+      "alias": "Bursting Decay",
       "tradeUrl": null,
       "observations": []
     },
@@ -82,6 +82,13 @@
       "id": "original-sin",
       "name": "原罪",
       "alias": "Original Sin",
+      "tradeUrl": null,
+      "observations": []
+    },
+    {
+      "id": "veil-of-the-night",
+      "name": "夜の帳",
+      "alias": "殉教者の冠",
       "tradeUrl": null,
       "observations": []
     }
