@@ -20,9 +20,9 @@ for(const [i,c] of data.classes.entries()){
   }
 }
 // Expected distances in exported tree coordinates, including the 1.2 unit conversion.
-assert.deepEqual(baseRadii.map(r=>r*radiusScale),[1200,1380,1560,1800]);
+assert.deepEqual(baseRadii.map(r=>r*radiusScale),[840,966,1092,1260]);
 assert.deepEqual(ringBands.map(b=>b.map(r=>r*radiusScale)),[
-  [780,1140],[960,1320],[1140,1500],[1320,1680],[1500,1860],[1680,2040],[1980,2340],[2160,2520]
+  [546,798],[672,924],[798,1050],[924,1176],[1050,1302],[1176,1428],[1386,1638],[1512,1764]
 ]);
 p.setClass(1);
 const socket=[...p.nodes.values()].find(n=>n.isJewelSocket&&p.path(n.key).length>2);
@@ -35,17 +35,17 @@ p.jewels.set(socket.key,{kind:'void',target:keystone.key});
 const remote=[...p.nodes.values()].find(n=>p.remote(n,p.allocated)&&!p.allocated.has(n.key));
 assert.ok(remote);
 const probe=(origin,dx)=>({x:origin.x+dx,y:origin.y});
-assert.ok(p.remote(probe(keystone,1199),p.allocated));
-assert.ok(!p.remote(probe(keystone,1201),p.allocated));
-assert.ok(p.inRange(probe(socket,1799),socket.key,0,baseRadii[3]));
-assert.ok(!p.inRange(probe(socket,1801),socket.key,0,baseRadii[3]));
+assert.ok(p.remote(probe(keystone,839),p.allocated));
+assert.ok(!p.remote(probe(keystone,841),p.allocated));
+assert.ok(p.inRange(probe(socket,1259),socket.key,0,baseRadii[3]));
+assert.ok(!p.inRange(probe(socket,1261),socket.key,0,baseRadii[3]));
 assert.deepEqual(p.path(remote.key),[remote.key]);
 assert.notDeepEqual(p.path(keystone.key),[keystone.key]);
 allocate(remote.key);
 p.jewels.clear();p.prune();
 assert.ok(!p.allocated.has(remote.key));
 p.jewels.set(socket.key,{kind:'meta',band:4});
-for(const [distance,expected] of [[1499,false],[1501,true],[1859,true],[1861,false]]){
+for(const [distance,expected] of [[1049,false],[1051,true],[1301,true],[1303,false]]){
   assert.equal(p.remote(probe(socket,distance),p.allocated),expected);
 }
 assert.ok([...p.nodes.values()].some(n=>p.remote(n,p.allocated)));
@@ -62,3 +62,20 @@ assert.deepEqual(p.allocated,new Set(route));
 assert.equal(p.jewels.get(socket.key).target,otherStart.key);
 assert.deepEqual(summary([{stats:[['10% increased Fire Damage','火ダメージが10%増加する'],['5% increased Fire Damage','火ダメージが5%増加する']]}]),['火ダメージが15%増加する / 15% increased Fire Damage']);
 console.log('Verified ascendancy layouts, allocation, point accounting, jewel paths, refunds and bilingual summary.');
+const duelist=data.classes.findIndex(c=>c.en==='Duelist');
+p.setClass(duelist);
+p.setAsc(data.classes[duelist].asc.find(a=>a.en==='Master at Arms').id);
+const lessons=[...p.nodes.values()].find(n=>n.en==='Lessons in War');
+const molten=[...p.nodes.values()].find(n=>n.en==='Molten Offering');
+allocate(lessons.key);
+assert.deepEqual(p.path(molten.key),[]);
+const [fire,ice]=lessons.variants;
+p.choose(lessons.key,fire.effect);
+allocate(molten.key);
+const fireBuild=p.snapshot();
+p.choose(lessons.key,ice.effect);
+assert.ok(!p.allocated.has(molten.key));
+assert.deepEqual(p.path(molten.key),[]);
+p.restore(fireBuild);
+assert.ok(p.allocated.has(molten.key));
+assert.ok(p.effects(lessons).some(([en])=>en.includes('Forge of the Molten One')));

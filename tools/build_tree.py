@@ -40,6 +40,9 @@ def build(checkout, locales):
     if git("status", "--porcelain", "--", "data.json", "assets"):
         raise ValueError("Official export has local changes")
     version = git("log", "-1", "--format=%s")
+    preview = version.endswith(" preview")
+    if preview:
+        version = version.removesuffix(" preview")
     if not re.fullmatch(r"\d+\.\d+(?:\.\d+)?[a-z]?", version):
         raise ValueError(f"Verify upstream version before publishing: {version}")
     source = read(checkout / "data.json")
@@ -88,6 +91,11 @@ def build(checkout, locales):
             sprite = "normalActive:" + n.get("icon", "")
         frame = frames.get(sprite)
         record = dict(en=english, ja=name, stats=[[s, stats.get(s, "")] for s in lines])
+        if n.get("variantEffects"):
+            record["variants"] = [
+                {"effect": v["effect"], "stats": [[plain(e), stats.get(plain(e), "")] for e in v["stats"]]}
+                for v in n["variantEffects"]
+            ]
         if frame:
             rect = frame["frame"]
             icons[sprite] = [rect[k] for k in ("x", "y", "w", "h")]
@@ -102,7 +110,15 @@ def build(checkout, locales):
     nodes = {k: dict(project(n), x=n["x"], y=n["y"]) for k, n in source["nodes"].items() if k != "root"}
     overrides = {k: project(n) for k, n in source["skillOverrides"].items()}
     edges = []
-    for e in source["edges"]:
+    if "edges" in source:
+        connections = source["edges"]
+    else:
+        connections = []
+        for key, node in source["nodes"].items():
+            curves = {str(e["to"]): e for e in node.get("connections", [])}
+            for target in node["out"]:
+                connections.append({"from": key, "to": target, **curves.get(str(target), {})})
+    for e in connections:
         if "root" in (e["from"], e["to"]):
             continue
         if str(e["from"]) not in nodes or str(e["to"]) not in nodes:
@@ -119,9 +135,9 @@ def build(checkout, locales):
         official_names = {a["id"]: a["name"] for a in en.get("classes", [])[i]["ascendancies"]} if jc else {}
         translations.update({(a["id"], official_names.get(a["id"])): a["name"] for a in jc.get("ascendancies", [])})
         classes.append(dict(en=c["name"], ja=jc.get("name", last.get("ja", "")), pairs=c.get("overridePairs", {}),
-                            asc=[dict(id=a["id"], en=a["name"], ja=translations.get((a["id"], a["name"]), ""),
+                            asc=[dict(id=a["id"], en=a["name"], ja=translations.get((a["id"], a["name"])) or names.get(a["name"], ""),
                                       pairs=a.get("overridePairs", {})) for a in c["ascendancies"] if a.get("name")]))
-    snapshot = dict(version=version, commit=git("rev-parse", "HEAD"), nodes=nodes, edges=edges,
+    snapshot = dict(version=version, preview=preview, commit=git("rev-parse", "HEAD"), nodes=nodes, edges=edges,
                     overrides=overrides, classes=classes, icons=icons,
                     localeHashes=[hashlib.sha256(path.read_bytes()).hexdigest() for path in locales or []])
     OUT.mkdir(exist_ok=True)
@@ -131,6 +147,8 @@ def build(checkout, locales):
     with index.open(encoding="utf8", newline="") as f:
         html = f.read()
     tab = ".".join(version.split(".")[:2])
+    if preview:
+        tab += "プレビュー"
     html, count = re.subn(r'(<a href="#tree">)スキルツリー（[^）]+）', rf"\g<1>スキルツリー（{tab}版）", html)
     if count != 1:
         raise ValueError("Expected one #tree tab")

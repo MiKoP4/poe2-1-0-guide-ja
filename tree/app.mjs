@@ -51,7 +51,7 @@ async function init(){
   });
   map.onViewportChange=positionTip;
   $('englishText').addEventListener('toggle',positionTip);
-  $('version').textContent='GGG export · '+data.version+' · '+data.commit.slice(0,7);
+  $('version').textContent='GGG export · '+data.version+(data.preview?' preview':'')+' · '+data.commit.slice(0,7);
   $('version').href='https://github.com/grindinggear/poe2-skilltree-export/tree/'+data.commit;
   data.classes.forEach((c,i)=>{if(c.asc.length)$('class').add(option(label(c),i))});
   $('class').value=plan.classIndex;
@@ -104,13 +104,22 @@ async function init(){
       $('english').textContent=n.en;
       $('stats').replaceChildren();
       $('englishStats').replaceChildren();
-      for(const [en,ja] of n.stats){
+      for(const [en,ja] of plan.effects(n)){
         const jp=document.createElement('p'),eng=document.createElement('p');
         jp.textContent=ja||en;eng.textContent=en;
         $('stats').append(jp);$('englishStats').append(eng);
       }
       $('englishText').open=false;
       tip.scrollTop=0;
+    }
+    $('variantLabel').hidden=!pin||!n.variants;
+    if(pin&&n.variants){
+      const picker=$('variant');
+      picker.replaceChildren(option('選択してください',''));
+      picker.options[0].disabled=true;
+      for(const v of n.variants)picker.add(option(v.stats.map(([en,ja])=>ja||en).join(' / '),v.effect));
+      picker.value=plan.choices.get(n.key)??'';
+      picker.disabled=!plan.allocated.has(n.key);
     }
     tipNode=n;
     pinned=pin;
@@ -208,7 +217,7 @@ async function init(){
     const points=plan.points();
     $('points').textContent=points.passive+points.asc;
     $('breakdown').textContent='通常 '+points.passive+' / 昇格 '+points.asc;
-    const rows=summary([...plan.allocated].map(k=>plan.nodes.get(k)));
+    const rows=summary([...plan.allocated].map(k=>({stats:plan.effects(plan.nodes.get(k))})));
     $('summary').replaceChildren(...rows.map(s=>{const li=document.createElement('li');li.textContent=s;return li}));
     $('sumNote').textContent=rows.length?'同種の加算値を合計。条件付き効果は原文単位で表示。':'取得したノードの効果がここに表示されます。';
     map.invalidate();
@@ -228,7 +237,7 @@ async function init(){
   };
   $('reset').onclick=()=>{
     undoStack.push({...plan.snapshot(),previews:new Set(previews)});
-    plan.allocated.clear();plan.jewels.clear();previews.clear();
+    plan.allocated.clear();plan.jewels.clear();plan.choices.clear();previews.clear();
     select(plan.start);
   };
   $('undo').onclick=()=>{
@@ -255,6 +264,14 @@ async function init(){
     const n=plan.nodes.get(Number($('results').value));
     select(n.key,!(n.isJewelSocket&&plan.allocated.has(n.key)));
     showTip(n,true);
+  };
+  $('variant').onchange=()=>{
+    const n=tipNode;
+    undoStack.push(plan.snapshot());
+    plan.choose(n.key,Number($('variant').value));
+    tipNode=null;
+    showTip(n,true);
+    render();
   };
   $('editJewel').onclick=()=>{
     map.focus(plan.nodes.get(selected));

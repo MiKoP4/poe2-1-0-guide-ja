@@ -1,6 +1,6 @@
 export const radiusScale = 1.2;
-export const baseRadii = [1000, 1150, 1300, 1500];
-export const ringBands = [[650,950],[800,1100],[950,1250],[1100,1400],[1250,1550],[1400,1700],[1650,1950],[1800,2100]];
+export const baseRadii = [700, 805, 910, 1050];
+export const ringBands = [[455,665],[560,770],[665,875],[770,980],[875,1085],[980,1190],[1155,1365],[1260,1470]];
 export const label = n => [n.ja, n.en].filter(Boolean).join(' / ');
 
 export class Planner {
@@ -8,23 +8,26 @@ export class Planner {
     this.data = data;
     this.allocated = new Set();
     this.jewels = new Map();
+    this.choices = new Map();
     this.setClass(data.classes.findIndex(c => c.asc.length));
   }
 
   snapshot() {
-    return {asc:this.ascId, points:new Set(this.allocated), jewels:structuredClone(this.jewels)};
+    return {asc:this.ascId, points:new Set(this.allocated), jewels:structuredClone(this.jewels), choices:new Map(this.choices)};
   }
 
   restore(state) {
     if(this.ascId!==state.asc)this.setAsc(state.asc);
     this.allocated=state.points;
     this.jewels=state.jewels;
+    this.choices=new Map(state.choices);
   }
 
   setClass(index) {
     this.classIndex = index;
     this.allocated.clear();
     this.jewels.clear();
+    this.choices.clear();
     this.setAsc('');
   }
 
@@ -70,7 +73,7 @@ export class Planner {
 
   unlocked(n, reached) {
     const rule = n.unlockConstraint;
-    return !rule || ((!rule.ascendancy || rule.ascendancy === this.ascId) && rule.nodes.every(id => reached.has(id)));
+    return !rule || ((!rule.ascendancy || rule.ascendancy === this.ascId) && rule.nodes.every(id => reached.has(id) || [...this.choices].some(([key,effect]) => effect === id && reached.has(key))));
   }
 
   remote(n, reached) {
@@ -119,6 +122,7 @@ export class Planner {
       reached = next;
     }
     this.allocated = new Set([...this.allocated].filter(k => reached.has(k) && this.nodes.has(k)));
+    for (const key of this.choices.keys()) if (!this.allocated.has(key)) this.choices.delete(key);
     for (const key of this.jewels.keys()) if (!this.allocated.has(key)) this.jewels.delete(key);
   }
 
@@ -160,6 +164,18 @@ export class Planner {
       this.allocated.add(id);
     }
     return !!route.length;
+  }
+
+  choose(key,effect) {
+    const n=this.nodes.get(key);
+    if (!this.allocated.has(key) || !n?.variants?.some(v=>v.effect===effect)) return;
+    this.choices.set(key,effect);
+    this.prune();
+  }
+
+  effects(n) {
+    const variant=n.variants?.find(v=>v.effect===this.choices.get(n.key));
+    return variant ? [...n.stats,...variant.stats] : n.stats;
   }
 
   points() {
