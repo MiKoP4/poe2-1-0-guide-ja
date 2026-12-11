@@ -56,6 +56,8 @@ def build(checkout, locales):
             if n["ja"]:
                 names[n["en"]] = n["ja"]
             stats.update({e: j for e, j in n["stats"] if j})
+            for variant in n.get("variants", []):
+                stats.update({e: j for e, j in variant["stats"] if j})
     for key, n in en.get("nodes", {}).items():
         j = ja["nodes"].get(key, {})
         if n.get("id") != j.get("id") or not n.get("name") or not j.get("name"):
@@ -73,6 +75,16 @@ def build(checkout, locales):
     icons = {}
     missing_names, missing_stats = set(), set()
 
+    def translate_stats(lines):
+        result = []
+        for raw in lines:
+            english = plain(raw)
+            japanese = stats.get(english, "")
+            if english and not japanese:
+                missing_stats.add(english)
+            result.append([english, japanese])
+        return result
+
     def project(n):
         english = plain(n["name"])
         name = names.get(english, "")
@@ -83,17 +95,15 @@ def build(checkout, locales):
             name = plain(local_ja["name"])
         if english and not name:
             missing_names.add(english)
-        lines = [plain(s) for s in n.get("stats", [])]
-        missing_stats.update(s for s in lines if s not in stats)
         kind = "keystone" if n.get("isKeystone") else "notable" if n.get("isNotable") else "normal"
         sprite = kind + "Active:" + n.get("icon", "")
         if sprite not in frames:
             sprite = "normalActive:" + n.get("icon", "")
         frame = frames.get(sprite)
-        record = dict(en=english, ja=name, stats=[[s, stats.get(s, "")] for s in lines])
+        record = dict(en=english, ja=name, stats=translate_stats(n.get("stats", [])))
         if n.get("variantEffects"):
             record["variants"] = [
-                {"effect": v["effect"], "stats": [[plain(e), stats.get(plain(e), "")] for e in v["stats"]]}
+                {"effect": v["effect"], "stats": translate_stats(v["stats"])}
                 for v in n["variantEffects"]
             ]
         if frame:

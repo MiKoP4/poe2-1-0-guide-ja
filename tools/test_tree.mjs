@@ -3,6 +3,18 @@ import fs from 'node:fs';
 import {Planner,summary,baseRadii,ringBands,radiusScale} from '../tree/model.mjs';
 
 const data=JSON.parse(fs.readFileSync(new URL('../tree/snapshot.json',import.meta.url)));
+function checkJapanese(en,ja){
+  if(en) assert.match(ja,/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u,en);
+}
+for(const c of data.classes){
+  for(const entry of [c,...c.asc]) checkJapanese(entry.en,entry.ja);
+}
+for(const n of [...Object.values(data.nodes),...Object.values(data.overrides)]){
+  checkJapanese(n.en,n.ja);
+  for(const lines of [n.stats,...(n.variants??[]).map(v=>v.stats)]){
+    for(const [en,ja] of lines) checkJapanese(en,ja);
+  }
+}
 const p=new Planner(data);
 function allocate(id){assert.ok(p.toggle(id),'expected a path to '+id);assert.ok(p.allocated.has(id))}
 for(const [i,c] of data.classes.entries()){
