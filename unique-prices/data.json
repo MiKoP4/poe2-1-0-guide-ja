@@ -42,6 +42,20 @@
       "alias": "Belmund’s Bane",
       "tradeUrl": null,
       "observations": []
+    },
+    {
+      "id": "kaoms-heart",
+      "name": "カオムの心臓",
+      "alias": "征服者のプレート",
+      "tradeUrl": null,
+      "observations": []
+    },
+    {
+      "id": "abyssus",
+      "name": "アビサス",
+      "alias": "Abyssus",
+      "tradeUrl": null,
+      "observations": []
     }
   ]
 }
