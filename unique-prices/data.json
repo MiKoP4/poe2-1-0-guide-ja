@@ -70,6 +70,13 @@
       "alias": "溢れる腐敗",
       "tradeUrl": null,
       "observations": []
+    },
+    {
+      "id": "medveds-felling",
+      "name": "メドヴェッドの伐採",
+      "alias": "Medved's Felling",
+      "tradeUrl": null,
+      "observations": []
     }
   ]
 }
