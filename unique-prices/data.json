@@ -56,6 +56,13 @@
       "alias": "Abyssus",
       "tradeUrl": null,
       "observations": []
+    },
+    {
+      "id": "blood-price",
+      "name": "Blood Price",
+      "alias": "Fierce Greathelm",
+      "tradeUrl": null,
+      "observations": []
     }
   ]
 }
