@@ -137,7 +137,8 @@ def build(checkout, locales):
         local_en = en.get("nodes", {}).get(str(n["skill"]), {})
         local_ja = ja.get("nodes", {}).get(str(n["skill"]), {})
         if (local_en.get("id") == local_ja.get("id") == n["id"]
-                and local_en.get("name") == n["name"] and local_ja.get("name")):
+                and local_en.get("name") == n["name"] and local_ja.get("name")
+                and not ("shade" in english.casefold() and english in manual["names"])):
             name = plain(local_ja["name"])
         if english and not name:
             missing_names.add(english)
