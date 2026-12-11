@@ -63,6 +63,13 @@
       "alias": "Fierce Greathelm",
       "tradeUrl": null,
       "observations": []
+    },
+    {
+      "id": "bursting-decay",
+      "name": "Bursting Decay",
+      "alias": "溢れる腐敗",
+      "tradeUrl": null,
+      "observations": []
     }
   ]
 }
