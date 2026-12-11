@@ -84,6 +84,8 @@ def build(checkout, locales):
         version = version.removesuffix(" preview")
     if not re.fullmatch(r"\d+\.\d+(?:\.\d+)?[a-z]?", version):
         raise ValueError(f"Verify upstream version before publishing: {version}")
+    if preview and version in git("tag", "--points-at", "HEAD").splitlines():
+        preview = False
     source = read(checkout / "data.json")
     new_ids = set()
     if version.split(".")[:2] == ["1", "0"]:
