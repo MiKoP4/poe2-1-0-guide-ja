@@ -115,10 +115,12 @@ export class TreeMap {
       }else ctx.lineTo(ex,ey);
       ctx.stroke();
     }
-    for(const [key,r,color] of this.rings){
+    for(const [key,r,color,shared] of this.rings){
       const n=this.plan.nodes.get(key);if(!n)continue;
       circle(sx(n.px),sy(n.py),r*radiusScale*this.scale);
+      if(shared)ctx.setLineDash([6,6]);
       ctx.strokeStyle=color;ctx.lineWidth=1.6;ctx.stroke();
+      if(shared)ctx.setLineDash([]);
     }
     for(const n of this.plan.nodes.values()){
       const x=sx(n.px),y=sy(n.py),r=this.radius(n);

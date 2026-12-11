@@ -21,6 +21,7 @@ const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>Str
 const colors=['#79d6e3','#9bcb91','#e9ba75','#d698cd'];
 const sizes=['小','中','大','特大'];
 const bands=['極小','小','中小','中','中大','大','特大','巨大'];
+const bandColors=['#55d8ff','#ff9854','#c59aff','#a4e854','#ff78ab','#ffe066','#779fff','#62e3b1'];
 const jewels=[
   ['','空きソケット'],['split','分裂した人格 / Split Personality'],
   ['void','虚空より来たる / From Nothing'],['meta','制御された変質 / Controlled Metamorphosis']
@@ -193,6 +194,20 @@ async function init(){
   function starts(){return [...plan.nodes.values()].filter(n=>n.classStartIndex)}
   function startLabel(n){return n.classStartIndex.map(i=>label(data.classes[i])).join('・')}
   function keys(){return [...plan.nodes.values()].filter(n=>n.isKeystone&&!n.asc).sort((a,b)=>a.ja.localeCompare(b.ja,'ja'))}
+  function addLegend(title, labels, palette){
+    const group=document.createElement('div');
+    group.textContent=title;
+    const items=document.createElement('div');
+    items.className='legend-items';
+    labels.forEach((label,i)=>{
+      const item=document.createElement('span');
+      item.style.color=palette[i];
+      item.textContent='○ '+label;
+      items.append(item);
+    });
+    group.append(items);
+    $('legend').append(group);
+  }
   function render(){
     const n=plan.nodes.get(selected);
     map.selected=selected;
@@ -201,19 +216,28 @@ async function init(){
     $('rings').checked=previews.has(selected);
     $('legend').replaceChildren();
     if(n && previews.has(selected)){
-      const labels=n.isKeystone?['小']:[...sizes,'変質の8環帯'];
-      labels.forEach((s,i)=>{const el=document.createElement('span');el.className='legend';el.style.color=colors[i]||'#a995b8';el.textContent='○ '+s;$('legend').append(el)});
+      addLegend('通常半径',n.isKeystone?sizes.slice(0,1):sizes,colors);
+      if(!n.isKeystone) addLegend('制御された変質',bands,bandColors);
     }
     jewelControls(n);
     map.rings=[];
     for(const k of previews){
       const p=plan.nodes.get(k);if(!p)continue;
       (p.isKeystone?[baseRadii[0]]:baseRadii).forEach((r,i)=>map.rings.push([k,r,colors[i]]));
-      if(!p.isKeystone)for(const r of new Set(ringBands.flat()))if(!baseRadii.includes(r))map.rings.push([k,r,'#ac90bd88']);
+      if(!p.isKeystone){
+        const drawn=new Set(baseRadii);
+        ringBands.forEach((pair,i)=>{
+          for(const r of pair){
+            // A dashed second colour leaves both bands visible on a shared boundary.
+            map.rings.push([k,r,bandColors[i],drawn.has(r)]);
+            drawn.add(r);
+          }
+        });
+      }
     }
     for(const [k,j] of plan.jewels){
       if(j.kind==='void')map.rings.push([j.target,baseRadii[0],'#72e6d5']);
-      if(j.kind==='meta')for(const r of ringBands[j.band])map.rings.push([k,r,'#dc9cff']);
+      if(j.kind==='meta'&&!previews.has(k))for(const r of ringBands[j.band])map.rings.push([k,r,bandColors[j.band]]);
     }
     $('undo').disabled=!undoStack.length;
     $('reset').disabled=!plan.allocated.size&&!previews.size;
