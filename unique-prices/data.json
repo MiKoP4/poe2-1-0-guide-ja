@@ -11,10 +11,15 @@
           "observedAt": "2026-12-11T22:48:40.253Z",
           "amount": 1,
           "currency": "神のオーブ"
+        },
+        {
+          "observedAt": "2026-12-11T23:06:55.723Z",
+          "amount": 15,
+          "currency": "高貴なオーブ"
         }
       ],
       "lastCheck": {
-        "at": "2026-12-11T22:48:40.253Z",
+        "at": "2026-12-11T23:06:55.723Z",
         "status": "priced"
       }
     },
@@ -23,10 +28,16 @@
       "name": "ナイトウォーカー",
       "alias": "Nightwalker",
       "tradeUrl": "https://jp.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACjXMMQqAMBAF0avIr3OCHMDSxlIsVl01GBPJroiE3F0UbOfBZIiSngKbEQ91McBCeDwTDZ5RDALtDIvGLate5DdOMND7eGOd6OapatfIAvOtBLbLv1OYYDA7r5xe6EtfHgPMwqRyAAAA",
-      "observations": [],
+      "observations": [
+        {
+          "observedAt": "2026-12-11T23:06:57.345Z",
+          "amount": 10,
+          "currency": "高貴なオーブ"
+        }
+      ],
       "lastCheck": {
-        "at": "2026-12-11T22:48:42.253Z",
-        "status": "no_listings"
+        "at": "2026-12-11T23:06:57.345Z",
+        "status": "priced"
       }
     },
     {
@@ -36,7 +47,7 @@
       "tradeUrl": "https://jp.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACjXMMQqAMAxG4avIP_cE3XTyDuIQbYRCrKVJBym9uyi4vg9egxpZVfiGK1u8EjyU91poE0Z3SHQyPOYoJqwKB7vzW8aycxgmocBw30bhl_YzpQCHI4pxeWHta38ARpWYL24AAAA",
       "observations": [],
       "lastCheck": {
-        "at": "2026-12-11T22:48:50.579Z",
+        "at": "2026-12-11T23:06:58.910Z",
         "status": "no_listings"
       }
     },
@@ -47,7 +58,7 @@
       "tradeUrl": "https://jp.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACh3LMQqAMAwF0KvIX1x6glzCwVE61BohUK0kcZDSu4vOj9dgnvw2UEO9XOoJgnG-Na2F0QOc9QBh0jraMKessktmhD8aaGnw52IQ0rkhYJfirB_EHvsLBoMjD2AAAAA",
       "observations": [],
       "lastCheck": {
-        "at": "2026-12-11T22:50:08.531Z",
+        "at": "2026-12-11T23:07:00.469Z",
         "status": "no_listings"
       }
     },
@@ -58,7 +69,7 @@
       "tradeUrl": "https://jp.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACjWMsQ7DIAwFfyV6Sxe-gK1b94wVg9s4CaoDETZDhPj3iiHr3eka1Miqwjfk02JO8FD-1kIfYXSHRAfD4xUT_3Khh05z3HaDg13nMLOxCJXpeVThwcdR4d_tLigtcFijGJchQg_9D5uKsat5AAAA",
       "observations": [],
       "lastCheck": {
-        "at": "2026-12-11T22:49:27.884Z",
+        "at": "2026-12-11T23:07:02.080Z",
         "status": "no_listings"
       }
     },
@@ -69,7 +80,7 @@
       "tradeUrl": "https://jp.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACh3LOwrAIBAFwKuE16TxBFt6jWBh4gYEf7hrEcS7h6QeZkLU6xDQRG0aawFB-Brdn4mxDJR7BsFyyqOEXTbrC8P8T0DHhD6NQfAlwOCOSbl_4JZbL6gh9mdfAAAA",
       "observations": [],
       "lastCheck": {
-        "at": "2026-12-11T22:50:10.715Z",
+        "at": "2026-12-11T23:08:20.327Z",
         "status": "no_listings"
       }
     },
@@ -80,7 +91,7 @@
       "tradeUrl": "https://jp.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACjWMsQrDMAwFfyW8pYu_wGuXQJfsIYPSqmBwrESSh2L87yGBrnfHNZiTV0NskN2TFEQYv6vSmhk9oNDGiHiRbA8bRiZ1BPhvv-hTylFZRYcpkzPCvTPEuf0TKh8EfFN21kssfekn8ACl_nYAAAA",
       "observations": [],
       "lastCheck": {
-        "at": "2026-12-11T22:49:58.759Z",
+        "at": "2026-12-11T23:08:25.763Z",
         "status": "no_listings"
       }
     },
@@ -91,7 +102,7 @@
       "tradeUrl": "https://jp.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACh3LMQqAMAxA0bv8uSfI5jnEoWoEQWtp0qGU3l10fryOefRqSOfJfj4JwXSrJa6XMgKu5UaY1mZWjfAHQ-aOt6wIMe0EjvNyLR8sYxkvOB7-51gAAAA",
       "observations": [],
       "lastCheck": {
-        "at": "2026-12-11T22:50:13.014Z",
+        "at": "2026-12-11T23:08:27.383Z",
         "status": "no_listings"
       }
     },
@@ -102,7 +113,7 @@
       "tradeUrl": "https://jp.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACjWMMQqEMBQFryKvzglSWuy29mLxjW_ZQEzk51ssIXcXhW1nhmmoJnZW-IZyWCwZHpXhVFkT0R2y7ITHmErZhkljIBzsd9zwFamBw1sp9mXa4Z5dhZ_bv5G8weETk1FvsfSlX0ABsp52AAAA",
       "observations": [],
       "lastCheck": {
-        "at": "2026-12-11T22:49:39.063Z",
+        "at": "2026-12-11T23:08:29.055Z",
         "status": "no_listings"
       }
     },
@@ -113,7 +124,7 @@
       "tradeUrl": "https://jp.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACjXMMQqAMAxG4avIP_cEHcUTCE7iEDVKoUZp0kFK7y4Kru-DV6BGlhW-4LwsnAIP5SUnmiOjOggdDI82J7Uge9PxQjcc7L7ePoiyNX2QHe57KfxYfiVZ4bCFaJxemOpUH-lhJpBzAAAA",
       "observations": [],
       "lastCheck": {
-        "at": "2026-12-11T22:49:41.445Z",
+        "at": "2026-12-11T23:09:16.337Z",
         "status": "no_listings"
       }
     },
@@ -124,9 +135,9 @@
       "tradeUrl": null,
       "observations": [],
       "exchangeItem": "SupportGemMedvedsFelling",
-      "exchangeUrl": "https://web.poecdn.com/api/currency-exchange/poe2/1797022800",
+      "exchangeUrl": "https://web.poecdn.com/api/currency-exchange/poe2/1797026400",
       "lastCheck": {
-        "at": "2026-12-11T22:00:00Z",
+        "at": "2026-12-11T23:00:00Z",
         "status": "no_trades"
       }
     },
@@ -137,7 +148,7 @@
       "tradeUrl": "https://jp.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACjWMMQrDMAxFrxL-7BN4ywkK7RgyqK2SCBzZWMoQjO8eUuj63uM1mJMfhtiQi0tWRBh_jkrvxOgBSjsj4lFlFaU0vEQR4Ge56bizb6f58BRdEX4zQ5zaPyD9ImCR5FxvMfe5XxqnTMR0AAAA",
       "observations": [],
       "lastCheck": {
-        "at": "2026-12-11T22:49:43.572Z",
+        "at": "2026-12-11T23:09:17.765Z",
         "status": "no_listings"
       }
     },
@@ -148,7 +159,7 @@
       "tradeUrl": "https://jp.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACjXMMQqEMBAF0KuEX-cEabfW0maxmNXRBLKJTEZEQu4uCtYPXkVR0r3AVeRNQ05wKDztQr_IaBaJ_gyHgUM0eTHq2fRh9QoLPbebOhI9xXwkHwn2CQvct75OaYbFEqKy3DC2sV07tLEjeAAAAA",
       "observations": [],
       "lastCheck": {
-        "at": "2026-12-11T22:49:45.917Z",
+        "at": "2026-12-11T23:09:19.211Z",
         "status": "no_listings"
       }
     },
@@ -159,9 +170,9 @@
       "tradeUrl": null,
       "observations": [],
       "exchangeItem": "SupportGemSevirasDevotion",
-      "exchangeUrl": "https://web.poecdn.com/api/currency-exchange/poe2/1797022800",
+      "exchangeUrl": "https://web.poecdn.com/api/currency-exchange/poe2/1797026400",
       "lastCheck": {
-        "at": "2026-12-11T22:00:00Z",
+        "at": "2026-12-11T23:00:00Z",
         "status": "no_trades"
       }
     }
