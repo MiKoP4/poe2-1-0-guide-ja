@@ -43,7 +43,7 @@ export class Planner {
     this.ascId = id;
     for (const [key, base] of Object.entries(originals)) {
       if (base.ascendancyId && base.ascendancyId !== branch) continue;
-      if (base.isBlighted || base.isMastery) continue;
+      if (base.isMastery) continue;
       const override = this.data.overrides[pairs[key]];
       const n = {...base, ...override, newIn10:(override ?? base).newIn10, key: Number(key), asc: !!base.ascendancyId, links: []};
       if (n.classStartIndex?.includes(this.classIndex)) {
@@ -78,7 +78,7 @@ export class Planner {
   }
 
   remote(n, reached) {
-    if (n.asc || n.classStartIndex || n.isJewelSocket) return false;
+    if (n.asc || n.classStartIndex || n.isJewelSocket || n.isBlighted) return false;
     for (const [socket, j] of this.jewels) {
       if (!reached.has(socket)) continue;
       if (j.kind === 'void' && j.target !== n.key && this.inRange(n, j.target, 0, baseRadii[0])) return true;

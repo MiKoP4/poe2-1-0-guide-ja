@@ -98,7 +98,7 @@ async function init(){
     tipNode=null;
     pinned=false;
   }
-  const newMarker='【新規】';
+  const markers=n=>(n.newIn10?'【新規】':'')+(n.isBlighted?'【隠しノード】':'');
   function showTip(n,pin){
     if(tipNode!==n){
       $('name').textContent=n.ja||n.en;
@@ -110,7 +110,8 @@ async function init(){
         jp.textContent=ja||en;eng.textContent=en;
         $('stats').append(jp);$('englishStats').append(eng);
       }
-      if(n.newIn10) ($('stats').firstElementChild ?? $('stats')).prepend(newMarker);
+      const prefix=markers(n);
+      if(prefix) ($('stats').firstElementChild ?? $('stats')).prepend(prefix);
       $('englishText').open=false;
       tip.scrollTop=0;
     }
@@ -127,7 +128,7 @@ async function init(){
     pinned=pin;
     tip.classList.toggle('pinned',pin);
     tip.hidden=false;
-    popup.hidden=!(pin&&n.isJewelSocket&&!n.asc);
+    popup.hidden=!(pin&&n.isJewelSocket&&!n.asc&&!n.isBlighted);
     positionTip();
   }
   function find(){
@@ -135,7 +136,7 @@ async function init(){
     map.matches.clear();
     const list=document.createDocumentFragment();
     if(terms.length)for(const n of plan.nodes.values()){
-      const hay=normalize([n.newIn10 ? newMarker : '',label(n),...n.stats.flat()].join(' '));
+      const hay=normalize([markers(n),label(n),...n.stats.flat()].join(' '));
       if(terms.every(t=>hay.includes(t))){
         map.matches.add(n.key);list.append(option(label(n)+' · '+n.key,n.key));
       }
@@ -150,7 +151,7 @@ async function init(){
     closeTip();
     selected=key;
     let msg='';
-    if(allocate){
+    if(allocate && !plan.nodes.get(key)?.isBlighted){
       const before=plan.allocated.size,removing=plan.allocated.has(key);
       const previous=plan.snapshot();
       const success=plan.toggle(key);
@@ -161,7 +162,7 @@ async function init(){
     render();
   }
   function jewelControls(n){
-    const socket=n?.isJewelSocket&&!n.asc;
+    const socket=n?.isJewelSocket&&!n.asc&&!n.isBlighted;
     $('editJewel').hidden=!socket;
     if(!socket){popup.hidden=true;return}
     $('socketAction').textContent=plan.allocated.has(n.key)?'ソケットの割り振りを解除':'最短経路でソケットを取得';
@@ -195,7 +196,7 @@ async function init(){
   function render(){
     const n=plan.nodes.get(selected);
     map.selected=selected;
-    $('radiusPanel').hidden=!n||!(n.isJewelSocket||n.isKeystone)||n.asc;
+    $('radiusPanel').hidden=!n||!(n.isJewelSocket||n.isKeystone)||n.asc||n.isBlighted;
     $('ringLabel').textContent=n?.isKeystone?'小半径を表示':'すべての半径を表示';
     $('rings').checked=previews.has(selected);
     $('legend').replaceChildren();

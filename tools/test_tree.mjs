@@ -17,6 +17,8 @@ for(const n of [...Object.values(data.nodes),...Object.values(data.overrides)]){
   }
 }
 const p=new Planner(data);
+const hiddenNodes=Object.entries(data.nodes).filter(([,n])=>n.isBlighted);
+assert.ok(hiddenNodes.some(([key,n])=>key==='39568' && n.en==='Magnum Opus'));
 assert.ok(data.nodes[33420].newIn10,'Trarthan Ingenuity');
 assert.ok(data.nodes[10694].newIn10,'Loyal Pack replaced an old passive in the same slot');
 assert.ok(data.nodes[1155].newIn10 && !data.nodes[48006].newIn10,'only the new Devastation');
@@ -27,6 +29,11 @@ for(const [i,c] of data.classes.entries()){
   p.setClass(i);
   for(const a of c.asc){
     p.setAsc(a.id);
+    for(const [key,n] of hiddenNodes){
+      if(n.ascendancyId) continue;
+      assert.equal(p.nodes.get(Number(key))?.ja,n.ja);
+      assert.deepEqual(p.path(Number(key)),[]);
+    }
     const pairs={...c.pairs,...a.pairs};
     for(const n of p.nodes.values()){
       const source=data.overrides[pairs[n.key]] ?? data.nodes[n.key];
