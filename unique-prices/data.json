@@ -77,6 +77,13 @@
       "alias": "Medved's Felling",
       "tradeUrl": null,
       "observations": []
+    },
+    {
+      "id": "original-sin",
+      "name": "原罪",
+      "alias": "Original Sin",
+      "tradeUrl": null,
+      "observations": []
     }
   ]
 }
