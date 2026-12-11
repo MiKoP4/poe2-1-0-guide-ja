@@ -3,6 +3,7 @@
 <main>
 <div class="tools"><label>クラス<select id="class"></select></label><label>アセンダンシー<select id="asc"></select></label>
 <label class="search">ノード・効果を検索<input type="search" id="query" placeholder="例：新規、隠し、感電" autocomplete="off"></label>
+<label class="check keystone-toggle"><input type="checkbox" id="allKeystoneRings"><span>すべてのキーストーンの周りに円を表示</span></label>
 <div class="build-controls"><div class="points"><strong id="points">0</strong> pt <small id="breakdown">使用ポイント</small></div>
 <div class="build-actions"><button type="button" id="windowToggle" aria-pressed="false">ウィンドウ全体に表示</button><button id="undo" disabled>1手戻す</button><button id="reset" disabled title="アセンダンシーの選択を保って、現在のクラスの割り振りをすべて解除">全解除</button></div></div></div>
 <div class="workspace"><section class="map" aria-label="ツリーマップ"><canvas id="map" aria-label="パッシブツリー。キーボードでは検索結果から選択・割り振りできます。"></canvas>
@@ -18,10 +19,8 @@
 <button id="socketAction">ソケットを取得</button></section></section></section>
 <aside id="sidebar"><section id="resultsPanel" hidden><h2 id="count">検索結果</h2><select size="5" id="results" aria-label="検索結果"></select></section>
 <div id="status" role="status"></div>
-<section><h2>半径のプレビュー</h2>
-<label class="check"><input type="checkbox" id="allKeystoneRings">すべてのキーストーンの周りに小円を表示</label>
-<div id="radiusPanel" hidden><label class="check"><input type="checkbox" id="rings"><span id="ringLabel"></span></label><div id="legend"></div></div></section>
+<section id="radiusPanel" hidden><h2>半径のプレビュー</h2><label class="check"><input type="checkbox" id="rings"><span id="ringLabel"></span></label><div id="legend"></div></section>
 <button id="editJewel" aria-haspopup="dialog" aria-controls="jewelPanel" hidden>仮想ジュエルを編集</button>
 <details open><summary>取得ステータス</summary><p id="sumNote"></p><ul id="summary"></ul></details></aside></div>
-<footer>ホバーで説明を表示。クリックで割り振り・解除して説明を固定します。固定中は文章を選択でき、「英文」を開けます。次のツリー上のクリックで説明を閉じます。右クリックで説明だけを固定。検索結果では Enter で割り振り・解除。ドラッグで移動、ホイールで拡大縮小。日本語はPoE2DBの対訳とガイド訳を使用しています。 <a id="version" target="_blank" rel="noopener">公式エクスポートを読み込み中…</a></footer>
+<footer>ホバーで説明を表示。クリックで割り振り・解除して説明を固定します。固定中は文章を選択でき、「英文」を開けます。空白をクリックするか Esc で説明を閉じます。右クリックで説明だけを固定。検索結果では Enter で割り振り・解除。ドラッグで移動、ホイールで拡大縮小。日本語はPoE2DBの対訳とガイド訳を使用しています。 <a id="version" target="_blank" rel="noopener">公式エクスポートを読み込み中…</a></footer>
 </main><script type="module" src="app.mjs"></script></html>

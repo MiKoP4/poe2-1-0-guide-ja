@@ -41,7 +41,7 @@ async function init(){
   const tip=$('nodeTip');
   let tipNode=null, pinned=false;
   const map=new TreeMap($('map'),plan,(n,allocate)=>{
-    if(pinned||!n){closeTip();return}
+    if(!n){closeTip();return}
     const socket=n.isJewelSocket&&!n.asc;
     select(n.key,allocate && !(socket && plan.allocated.has(n.key)));
     showTip(n,true);
@@ -150,18 +150,19 @@ async function init(){
   }
   function select(key,allocate=false){
     closeTip();
-    selected=key;
     let msg='';
     if(allocate && !plan.nodes.get(key)?.isBlighted){
       const before=plan.allocated.size,removing=plan.allocated.has(key);
-      const previous=plan.snapshot();
+      const previous=historyState();
       const success=plan.toggle(key);
       if(success)undoStack.push(previous);
       msg=success?(Math.abs(plan.allocated.size-before)+' ノードを'+(removing?'解除':'取得')):'このノードへの割り振り条件を満たしていません';
     }
+    selected=key;
     $('status').textContent=msg;
     render();
   }
+  function historyState(){return {...plan.snapshot(),selected}}
   function jewelControls(n){
     const socket=n?.isJewelSocket&&!n.asc&&!n.isBlighted;
     $('editJewel').hidden=!socket;
@@ -264,11 +265,11 @@ async function init(){
     previews.clear();selected=plan.start;ascOptions();map.layout();home();find();select(selected);
   };
   $('asc').onchange=()=>{
-    undoStack.push(plan.snapshot());
+    undoStack.push(historyState());
     plan.setAsc($('asc').value);map.layout();home();find();select(plan.start);
   };
   $('reset').onclick=()=>{
-    undoStack.push({...plan.snapshot(),previews:new Set(previews)});
+    undoStack.push({...historyState(),previews:new Set(previews)});
     plan.allocated.clear();plan.jewels.clear();plan.choices.clear();previews.clear();
     select(plan.start);
   };
@@ -282,7 +283,8 @@ async function init(){
       for(const key of previous.previews)previews.add(key);
     }
     if(changedAsc){ascOptions();map.layout();find()}
-    select(plan.nodes.has(selected)?selected:plan.start);
+    select(plan.nodes.has(previous.selected)?previous.selected:plan.start);
+    $('status').textContent='1手戻しました';
   };
   $('panelToggle').onclick=()=>sidebar($('sidebar').hidden);
   $('query').oninput=()=>{if($('query').value.trim())sidebar(true);find()};
@@ -299,7 +301,7 @@ async function init(){
   };
   $('variant').onchange=()=>{
     const n=tipNode;
-    undoStack.push(plan.snapshot());
+    undoStack.push(historyState());
     plan.choose(n.key,Number($('variant').value));
     tipNode=null;
     showTip(n,true);
@@ -325,7 +327,7 @@ async function init(){
   $('rings').onchange=()=>{if($('rings').checked)previews.add(selected);else previews.delete(selected);render()};
   $('allKeystoneRings').onchange=render;
   $('jewel').onchange=()=>{
-    undoStack.push(plan.snapshot());
+    undoStack.push(historyState());
     const kind=$('jewel').value;
     if(kind){
       const jewel={kind};
@@ -338,7 +340,7 @@ async function init(){
     plan.prune();render();
   };
   $('param').onchange=()=>{
-    undoStack.push(plan.snapshot());
+    undoStack.push(historyState());
     const j=plan.jewels.get(selected);
     if(j.kind==='meta')j.band=Number($('param').value);
     else j.target=Number($('param').value);
