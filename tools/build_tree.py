@@ -10,6 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "tree"
+PRE_1_0 = "bd87e6512c92b868542eddfb1ba4ea8b6dc2da36"  # Official 0.5.5 export
 
 
 def read(path):
@@ -19,6 +20,44 @@ def read(path):
 def plain(text):
     text = re.sub(r"\[([^\[\]]+)\]", lambda m: m[1].split("|")[-1], text)
     return re.sub(r"<underline>\{([^}]+)\}", r"\1", text).strip()
+
+
+def new_major_ids(baseline, current):
+    def major_nodes(tree):
+        return {n["id"]: n for group in ("nodes", "skillOverrides") for n in tree[group].values()
+                if n.get("isNotable") or n.get("isKeystone")}
+
+    def identity(n):
+        return bool(n.get("isKeystone")), plain(n["name"]).casefold()
+
+    def effects(n):
+        return tuple(sorted(plain(s).casefold() for s in n.get("stats", [])))
+
+    old, new = major_nodes(baseline), major_nodes(current)
+    old_names = {identity(n) for n in old.values()}
+    retained = {}
+    for key, n in new.items():
+        if key in old and identity(n) == identity(old[key]):
+            retained.setdefault(identity(n), set()).add(effects(n))
+
+    result = set()
+    for key, n in new.items():
+        name = identity(n)
+        # An existing passive may move or be copied into a class override. Two
+        # different passives may also share a name in the same release.
+        if name in old_names and (name not in retained or effects(n) in retained[name]):
+            continue
+        previous = old.get(key)
+        if previous and effects(previous) == effects(n) and n.get("variantEffects") == previous.get("variantEffects"):
+            continue
+        # Renamed granted skills and the documented rework of Unravelling.
+        if previous and (previous["name"], n["name"]) in {
+            ("Ruzhan's Trap", "Ruzhan's Gambit"), ("Kelari's Judgment", "Kelari's Judgement"),
+            ("Unravelling", "Threads of Chaos"),
+        }:
+            continue
+        result.add(key)
+    return result
 
 
 def main():
@@ -46,6 +85,13 @@ def build(checkout, locales):
     if not re.fullmatch(r"\d+\.\d+(?:\.\d+)?[a-z]?", version):
         raise ValueError(f"Verify upstream version before publishing: {version}")
     source = read(checkout / "data.json")
+    new_ids = set()
+    if version.split(".")[:2] == ["1", "0"]:
+        if subprocess.run(["git", "-C", checkout, "cat-file", "-e", PRE_1_0 + ":data.json"],
+                          stderr=subprocess.DEVNULL).returncode:
+            subprocess.run(["git", "-C", checkout, "fetch", "--depth=1", "origin", PRE_1_0], check=True)
+        baseline = json.loads(subprocess.check_output(["git", "-C", checkout, "show", PRE_1_0 + ":data.json"]))
+        new_ids = new_major_ids(baseline, source)
     en, ja = [read(path) for path in locales] if locales else [{}, {}]
     names, stats = {}, {}
     previous_classes = {}
@@ -101,6 +147,8 @@ def build(checkout, locales):
             sprite = "normalActive:" + n.get("icon", "")
         frame = frames.get(sprite)
         record = dict(en=english, ja=name, stats=translate_stats(n.get("stats", [])))
+        if n["id"] in new_ids and (n.get("isNotable") or n.get("isKeystone")):
+            record["newIn10"] = True
         if n.get("variantEffects"):
             record["variants"] = [
                 {"effect": v["effect"], "stats": translate_stats(v["stats"])}

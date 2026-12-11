@@ -26,6 +26,8 @@ python tools/build_tree.py ../poe2-skilltree-export --locales data_us.json data_
 
 配信対象は `index.html` と `tree/`。検証した変更をこのガイドの `main` に反映するとGitHub Pagesが公開する。
 
+1.0系の「【新規】」は公式0.5.5を固定の比較元にして生成する。名称・種別・効果を通常ノードと差し替えノードの両方で照合し、同じ名前でも新旧の効果が併存するノードを区別する。検索結果とマップの強調は選択中のクラス・アセンダンシーに従う。
+
 ## 半径と集計
 
 1.0版では[公式パッチノート](https://pathofexile2.com/community/post/683)の30%縮小を通常半径と環帯に適用し、座標への換算には従来の1.2倍を使う。ソケットでは通常の4段階と制御された変質の8環帯の内外周、キーストーンでは小半径を確認できる。中央に移したアセンダンシーは通常ツリーと別に描画し、ジュエルの対象から外す。[半径定義](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/85a2b8dbe5b4cfe7b9cd13f5b0e7bf61b64f3326/src/Modules/Data.lua) · [距離倍率](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/85a2b8dbe5b4cfe7b9cd13f5b0e7bf61b64f3326/src/Data/Misc.lua)

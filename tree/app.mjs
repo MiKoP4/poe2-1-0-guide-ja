@@ -98,6 +98,7 @@ async function init(){
     tipNode=null;
     pinned=false;
   }
+  const newMarker='【新規】';
   function showTip(n,pin){
     if(tipNode!==n){
       $('name').textContent=n.ja||n.en;
@@ -109,6 +110,7 @@ async function init(){
         jp.textContent=ja||en;eng.textContent=en;
         $('stats').append(jp);$('englishStats').append(eng);
       }
+      if(n.newIn10) ($('stats').firstElementChild ?? $('stats')).prepend(newMarker);
       $('englishText').open=false;
       tip.scrollTop=0;
     }
@@ -133,7 +135,7 @@ async function init(){
     map.matches.clear();
     const list=document.createDocumentFragment();
     if(terms.length)for(const n of plan.nodes.values()){
-      const hay=normalize([label(n),...n.stats.flat()].join(' '));
+      const hay=normalize([n.newIn10 ? newMarker : '',label(n),...n.stats.flat()].join(' '));
       if(terms.every(t=>hay.includes(t))){
         map.matches.add(n.key);list.append(option(label(n)+' · '+n.key,n.key));
       }

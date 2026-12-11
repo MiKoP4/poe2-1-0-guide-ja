@@ -44,7 +44,8 @@ export class Planner {
     for (const [key, base] of Object.entries(originals)) {
       if (base.ascendancyId && base.ascendancyId !== branch) continue;
       if (base.isBlighted || base.isMastery) continue;
-      const n = {...base, ...this.data.overrides[pairs[key]], key: Number(key), asc: !!base.ascendancyId, links: []};
+      const override = this.data.overrides[pairs[key]];
+      const n = {...base, ...override, newIn10:(override ?? base).newIn10, key: Number(key), asc: !!base.ascendancyId, links: []};
       if (n.classStartIndex?.includes(this.classIndex)) {
         this.start = n.key;
         Object.assign(n, {ja: cls.ja, en: cls.en});

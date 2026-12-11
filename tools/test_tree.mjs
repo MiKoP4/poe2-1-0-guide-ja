@@ -10,18 +10,28 @@ for(const c of data.classes){
   for(const entry of [c,...c.asc]) checkJapanese(entry.en,entry.ja);
 }
 for(const n of [...Object.values(data.nodes),...Object.values(data.overrides)]){
+  if(n.newIn10) assert.ok(n.isNotable || n.isKeystone,n.en);
   checkJapanese(n.en,n.ja);
   for(const lines of [n.stats,...(n.variants??[]).map(v=>v.stats)]){
     for(const [en,ja] of lines) checkJapanese(en,ja);
   }
 }
 const p=new Planner(data);
+assert.ok(data.nodes[33420].newIn10,'Trarthan Ingenuity');
+assert.ok(data.nodes[10694].newIn10,'Loyal Pack replaced an old passive in the same slot');
+assert.ok(data.nodes[1155].newIn10 && !data.nodes[48006].newIn10,'only the new Devastation');
+assert.ok(!data.nodes[64591].newIn10,'Ruzhan’s Gambit is a rename');
 function allocate(id){assert.ok(p.toggle(id),'expected a path to '+id);assert.ok(p.allocated.has(id))}
 for(const [i,c] of data.classes.entries()){
   if(!c.asc.length)continue;
   p.setClass(i);
   for(const a of c.asc){
     p.setAsc(a.id);
+    const pairs={...c.pairs,...a.pairs};
+    for(const n of p.nodes.values()){
+      const source=data.overrides[pairs[n.key]] ?? data.nodes[n.key];
+      assert.equal(n.newIn10,source.newIn10,n.en);
+    }
     const start=[...p.nodes.values()].find(n=>n.isAscendancyStart);
     assert.ok(start?.links.length,a.en);
     const end=[...p.nodes.values()].find(n=>n.asc&&n.isNotable&&p.path(n.key).length>1);
