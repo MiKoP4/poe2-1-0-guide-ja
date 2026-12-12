@@ -1093,12 +1093,20 @@
           "itemVolume": 4,
           "currencyVolume": 5,
           "sourceUrl": "https://web.poecdn.com/api/currency-exchange/poe2/1797062400"
+        },
+        {
+          "observedAt": "2026-12-12T10:00:00Z",
+          "amount": 20.4,
+          "currency": "高貴なオーブ",
+          "itemVolume": 5,
+          "currencyVolume": 102,
+          "sourceUrl": "https://web.poecdn.com/api/currency-exchange/poe2/1797066000"
         }
       ],
       "exchangeItem": "SupportGemMedvedsFelling",
-      "exchangeUrl": "https://web.poecdn.com/api/currency-exchange/poe2/1797062400",
+      "exchangeUrl": "https://web.poecdn.com/api/currency-exchange/poe2/1797066000",
       "lastCheck": {
-        "at": "2026-12-12T09:00:00Z",
+        "at": "2026-12-12T10:00:00Z",
         "status": "priced"
       }
     },
@@ -1388,9 +1396,9 @@
       "tradeUrl": null,
       "observations": [],
       "exchangeItem": "SupportGemSevirasDevotion",
-      "exchangeUrl": "https://web.poecdn.com/api/currency-exchange/poe2/1797062400",
+      "exchangeUrl": "https://web.poecdn.com/api/currency-exchange/poe2/1797066000",
       "lastCheck": {
-        "at": "2026-12-12T09:00:00Z",
+        "at": "2026-12-12T10:00:00Z",
         "status": "no_trades"
       }
     }
