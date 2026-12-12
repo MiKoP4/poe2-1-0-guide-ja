@@ -81,10 +81,15 @@
           "observedAt": "2026-12-12T03:27:03.333Z",
           "amount": 2,
           "currency": "混沌のオーブ"
+        },
+        {
+          "observedAt": "2026-12-12T03:47:05.010Z",
+          "amount": 1,
+          "currency": "混沌のオーブ"
         }
       ],
       "lastCheck": {
-        "at": "2026-12-12T03:27:03.333Z",
+        "at": "2026-12-12T03:47:05.010Z",
         "status": "priced"
       }
     },
@@ -163,10 +168,15 @@
           "observedAt": "2026-12-12T03:27:05.265Z",
           "amount": 2,
           "currency": "混沌のオーブ"
+        },
+        {
+          "observedAt": "2026-12-12T03:47:06.985Z",
+          "amount": 1,
+          "currency": "混沌のオーブ"
         }
       ],
       "lastCheck": {
-        "at": "2026-12-12T03:27:05.265Z",
+        "at": "2026-12-12T03:47:06.985Z",
         "status": "priced"
       }
     },
@@ -230,10 +240,15 @@
           "observedAt": "2026-12-12T03:27:07.158Z",
           "amount": 8,
           "currency": "混沌のオーブ"
+        },
+        {
+          "observedAt": "2026-12-12T03:47:08.537Z",
+          "amount": 6,
+          "currency": "混沌のオーブ"
         }
       ],
       "lastCheck": {
-        "at": "2026-12-12T03:27:07.158Z",
+        "at": "2026-12-12T03:47:08.537Z",
         "status": "priced"
       }
     },
@@ -257,10 +272,15 @@
           "observedAt": "2026-12-12T03:27:09.443Z",
           "amount": 50,
           "currency": "神のオーブ"
+        },
+        {
+          "observedAt": "2026-12-12T03:47:10.121Z",
+          "amount": 15,
+          "currency": "神のオーブ"
         }
       ],
       "lastCheck": {
-        "at": "2026-12-12T03:27:09.443Z",
+        "at": "2026-12-12T03:47:10.121Z",
         "status": "priced"
       }
     },
@@ -314,10 +334,15 @@
           "observedAt": "2026-12-12T03:28:04.574Z",
           "amount": 2,
           "currency": "神のオーブ"
+        },
+        {
+          "observedAt": "2026-12-12T03:48:05.515Z",
+          "amount": 2,
+          "currency": "神のオーブ"
         }
       ],
       "lastCheck": {
-        "at": "2026-12-12T03:28:04.574Z",
+        "at": "2026-12-12T03:48:05.515Z",
         "status": "priced"
       }
     },
@@ -328,7 +353,7 @@
       "tradeUrl": "https://jp.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACh3LOwrAIBAFwKuE16TxBFt6jWBh4gYEf7hrEcS7h6QeZkLU6xDQRG0aawFB-Brdn4mxDJR7BsFyyqOEXTbrC8P8T0DHhD6NQfAlwOCOSbl_4JZbL6gh9mdfAAAA",
       "observations": [],
       "lastCheck": {
-        "at": "2026-12-12T03:28:06.331Z",
+        "at": "2026-12-12T03:48:07.095Z",
         "status": "no_listings"
       }
     },
@@ -337,10 +362,16 @@
       "name": "カオムの心臓",
       "alias": "征服者のプレート",
       "tradeUrl": "https://jp.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACjWMsQrDMAwFfyW8pYu_wGuXQJfsIYPSqmBwrESSh2L87yGBrnfHNZiTV0NskN2TFEQYv6vSmhk9oNDGiHiRbA8bRiZ1BPhvv-hTylFZRYcpkzPCvTPEuf0TKh8EfFN21kssfekn8ACl_nYAAAA",
-      "observations": [],
+      "observations": [
+        {
+          "observedAt": "2026-12-12T03:48:08.694Z",
+          "amount": 4,
+          "currency": "神のオーブ"
+        }
+      ],
       "lastCheck": {
-        "at": "2026-12-12T03:28:07.980Z",
-        "status": "no_listings"
+        "at": "2026-12-12T03:48:08.694Z",
+        "status": "priced"
       }
     },
     {
@@ -350,7 +381,7 @@
       "tradeUrl": "https://jp.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACh3LMQqAMAxA0bv8uSfI5jnEoWoEQWtp0qGU3l10fryOefRqSOfJfj4JwXSrJa6XMgKu5UaY1mZWjfAHQ-aOt6wIMe0EjvNyLR8sYxkvOB7-51gAAAA",
       "observations": [],
       "lastCheck": {
-        "at": "2026-12-12T03:28:09.575Z",
+        "at": "2026-12-12T03:48:10.195Z",
         "status": "no_listings"
       }
     },
@@ -369,10 +400,15 @@
           "observedAt": "2026-12-12T03:29:04.446Z",
           "amount": 1,
           "currency": "神のオーブ"
+        },
+        {
+          "observedAt": "2026-12-12T03:49:04.875Z",
+          "amount": 2,
+          "currency": "神のオーブ"
         }
       ],
       "lastCheck": {
-        "at": "2026-12-12T03:29:04.446Z",
+        "at": "2026-12-12T03:49:04.875Z",
         "status": "priced"
       }
     },
@@ -383,7 +419,7 @@
       "tradeUrl": "https://jp.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACjXMMQqAMAxG4avIP_cEHcUTCE7iEDVKoUZp0kFK7y4Kru-DV6BGlhW-4LwsnAIP5SUnmiOjOggdDI82J7Uge9PxQjcc7L7ePoiyNX2QHe57KfxYfiVZ4bCFaJxemOpUH-lhJpBzAAAA",
       "observations": [],
       "lastCheck": {
-        "at": "2026-12-12T03:29:06.073Z",
+        "at": "2026-12-12T03:49:06.496Z",
         "status": "no_listings"
       }
     },
@@ -450,10 +486,15 @@
           "observedAt": "2026-12-12T03:29:08.058Z",
           "amount": 4,
           "currency": "神のオーブ"
+        },
+        {
+          "observedAt": "2026-12-12T03:49:08.156Z",
+          "amount": 2,
+          "currency": "神のオーブ"
         }
       ],
       "lastCheck": {
-        "at": "2026-12-12T03:29:08.058Z",
+        "at": "2026-12-12T03:49:08.156Z",
         "status": "priced"
       }
     },
@@ -502,10 +543,15 @@
           "observedAt": "2026-12-12T03:29:09.847Z",
           "amount": 3,
           "currency": "混沌のオーブ"
+        },
+        {
+          "observedAt": "2026-12-12T03:49:10.141Z",
+          "amount": 3,
+          "currency": "混沌のオーブ"
         }
       ],
       "lastCheck": {
-        "at": "2026-12-12T03:29:09.847Z",
+        "at": "2026-12-12T03:49:10.141Z",
         "status": "priced"
       }
     },
