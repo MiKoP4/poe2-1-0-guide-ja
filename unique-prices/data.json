@@ -61,10 +61,15 @@
           "observedAt": "2026-12-12T02:06:49.572Z",
           "amount": 4,
           "currency": "混沌のオーブ"
+        },
+        {
+          "observedAt": "2026-12-12T02:26:57.486Z",
+          "amount": 3,
+          "currency": "混沌のオーブ"
         }
       ],
       "lastCheck": {
-        "at": "2026-12-12T02:06:49.572Z",
+        "at": "2026-12-12T02:26:57.486Z",
         "status": "priced"
       }
     },
@@ -123,10 +128,15 @@
           "observedAt": "2026-12-12T02:06:51.400Z",
           "amount": 3,
           "currency": "混沌のオーブ"
+        },
+        {
+          "observedAt": "2026-12-12T02:26:59.523Z",
+          "amount": 2,
+          "currency": "混沌のオーブ"
         }
       ],
       "lastCheck": {
-        "at": "2026-12-12T02:06:51.400Z",
+        "at": "2026-12-12T02:26:59.523Z",
         "status": "priced"
       }
     },
@@ -170,10 +180,15 @@
           "observedAt": "2026-12-12T02:06:53.208Z",
           "amount": 8,
           "currency": "混沌のオーブ"
+        },
+        {
+          "observedAt": "2026-12-12T02:27:01.222Z",
+          "amount": 7,
+          "currency": "混沌のオーブ"
         }
       ],
       "lastCheck": {
-        "at": "2026-12-12T02:06:53.208Z",
+        "at": "2026-12-12T02:27:01.222Z",
         "status": "priced"
       }
     },
@@ -184,7 +199,7 @@
       "tradeUrl": "https://jp.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACh3LMQqAMAwF0KvIX1x6glzCwVE61BohUK0kcZDSu4vOj9dgnvw2UEO9XOoJgnG-Na2F0QOc9QBh0jraMKessktmhD8aaGnw52IQ0rkhYJfirB_EHvsLBoMjD2AAAAA",
       "observations": [],
       "lastCheck": {
-        "at": "2026-12-12T02:06:54.960Z",
+        "at": "2026-12-12T02:27:02.953Z",
         "status": "no_listings"
       }
     },
@@ -218,10 +233,15 @@
           "observedAt": "2026-12-12T02:07:49.895Z",
           "amount": 3,
           "currency": "神のオーブ"
+        },
+        {
+          "observedAt": "2026-12-12T02:27:58.293Z",
+          "amount": 2,
+          "currency": "神のオーブ"
         }
       ],
       "lastCheck": {
-        "at": "2026-12-12T02:07:49.895Z",
+        "at": "2026-12-12T02:27:58.293Z",
         "status": "priced"
       }
     },
@@ -232,7 +252,7 @@
       "tradeUrl": "https://jp.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACh3LOwrAIBAFwKuE16TxBFt6jWBh4gYEf7hrEcS7h6QeZkLU6xDQRG0aawFB-Brdn4mxDJR7BsFyyqOEXTbrC8P8T0DHhD6NQfAlwOCOSbl_4JZbL6gh9mdfAAAA",
       "observations": [],
       "lastCheck": {
-        "at": "2026-12-12T02:07:51.564Z",
+        "at": "2026-12-12T02:27:59.765Z",
         "status": "no_listings"
       }
     },
@@ -243,7 +263,7 @@
       "tradeUrl": "https://jp.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACjWMsQrDMAwFfyW8pYu_wGuXQJfsIYPSqmBwrESSh2L87yGBrnfHNZiTV0NskN2TFEQYv6vSmhk9oNDGiHiRbA8bRiZ1BPhvv-hTylFZRYcpkzPCvTPEuf0TKh8EfFN21kssfekn8ACl_nYAAAA",
       "observations": [],
       "lastCheck": {
-        "at": "2026-12-12T02:07:53.302Z",
+        "at": "2026-12-12T02:28:01.323Z",
         "status": "no_listings"
       }
     },
@@ -254,7 +274,7 @@
       "tradeUrl": "https://jp.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACh3LMQqAMAxA0bv8uSfI5jnEoWoEQWtp0qGU3l10fryOefRqSOfJfj4JwXSrJa6XMgKu5UaY1mZWjfAHQ-aOt6wIMe0EjvNyLR8sYxkvOB7-51gAAAA",
       "observations": [],
       "lastCheck": {
-        "at": "2026-12-12T02:07:54.951Z",
+        "at": "2026-12-12T02:29:18.133Z",
         "status": "no_listings"
       }
     },
@@ -263,10 +283,16 @@
       "name": "血の対価",
       "alias": "獰猛なグレートヘルム",
       "tradeUrl": "https://jp.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACjWMMQqEMBQFryKvzglSWuy29mLxjW_ZQEzk51ssIXcXhW1nhmmoJnZW-IZyWCwZHpXhVFkT0R2y7ITHmErZhkljIBzsd9zwFamBw1sp9mXa4Z5dhZ_bv5G8weETk1FvsfSlX0ABsp52AAAA",
-      "observations": [],
+      "observations": [
+        {
+          "observedAt": "2026-12-12T02:29:19.819Z",
+          "amount": 2,
+          "currency": "神のオーブ"
+        }
+      ],
       "lastCheck": {
-        "at": "2026-12-12T02:08:53.303Z",
-        "status": "no_listings"
+        "at": "2026-12-12T02:29:19.819Z",
+        "status": "priced"
       }
     },
     {
@@ -276,7 +302,7 @@
       "tradeUrl": "https://jp.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACjXMMQqAMAxG4avIP_cEHcUTCE7iEDVKoUZp0kFK7y4Kru-DV6BGlhW-4LwsnAIP5SUnmiOjOggdDI82J7Uge9PxQjcc7L7ePoiyNX2QHe57KfxYfiVZ4bCFaJxemOpUH-lhJpBzAAAA",
       "observations": [],
       "lastCheck": {
-        "at": "2026-12-12T02:08:54.918Z",
+        "at": "2026-12-12T02:29:21.511Z",
         "status": "no_listings"
       }
     },
@@ -323,10 +349,15 @@
           "observedAt": "2026-12-12T02:08:56.662Z",
           "amount": 30,
           "currency": "神のオーブ"
+        },
+        {
+          "observedAt": "2026-12-12T02:29:23.204Z",
+          "amount": 25,
+          "currency": "神のオーブ"
         }
       ],
       "lastCheck": {
-        "at": "2026-12-12T02:08:56.662Z",
+        "at": "2026-12-12T02:29:23.204Z",
         "status": "priced"
       }
     },
@@ -355,10 +386,15 @@
           "observedAt": "2026-12-12T02:08:58.417Z",
           "amount": 10,
           "currency": "混沌のオーブ"
+        },
+        {
+          "observedAt": "2026-12-12T02:30:18.387Z",
+          "amount": 10,
+          "currency": "混沌のオーブ"
         }
       ],
       "lastCheck": {
-        "at": "2026-12-12T02:08:58.417Z",
+        "at": "2026-12-12T02:30:18.387Z",
         "status": "priced"
       }
     },
