@@ -31,10 +31,15 @@
           "observedAt": "2026-12-12T00:06:52.649Z",
           "amount": 9,
           "currency": "高貴なオーブ"
+        },
+        {
+          "observedAt": "2026-12-12T00:26:49.839Z",
+          "amount": 8,
+          "currency": "高貴なオーブ"
         }
       ],
       "lastCheck": {
-        "at": "2026-12-12T00:06:52.649Z",
+        "at": "2026-12-12T00:26:49.839Z",
         "status": "priced"
       }
     },
@@ -63,10 +68,15 @@
           "observedAt": "2026-12-12T00:06:54.447Z",
           "amount": 9,
           "currency": "高貴なオーブ"
+        },
+        {
+          "observedAt": "2026-12-12T00:26:51.408Z",
+          "amount": 10,
+          "currency": "高貴なオーブ"
         }
       ],
       "lastCheck": {
-        "at": "2026-12-12T00:06:54.447Z",
+        "at": "2026-12-12T00:26:51.408Z",
         "status": "priced"
       }
     },
@@ -80,10 +90,15 @@
           "observedAt": "2026-12-12T00:06:56.334Z",
           "amount": 20,
           "currency": "高貴なオーブ"
+        },
+        {
+          "observedAt": "2026-12-12T00:26:53.301Z",
+          "amount": 20,
+          "currency": "高貴なオーブ"
         }
       ],
       "lastCheck": {
-        "at": "2026-12-12T00:06:56.334Z",
+        "at": "2026-12-12T00:26:53.301Z",
         "status": "priced"
       }
     },
@@ -94,7 +109,7 @@
       "tradeUrl": "https://jp.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACh3LMQqAMAwF0KvIX1x6glzCwVE61BohUK0kcZDSu4vOj9dgnvw2UEO9XOoJgnG-Na2F0QOc9QBh0jraMKessktmhD8aaGnw52IQ0rkhYJfirB_EHvsLBoMjD2AAAAA",
       "observations": [],
       "lastCheck": {
-        "at": "2026-12-12T00:06:57.900Z",
+        "at": "2026-12-12T00:26:54.866Z",
         "status": "no_listings"
       }
     },
@@ -105,7 +120,7 @@
       "tradeUrl": "https://jp.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACjWMsQ7DIAwFfyV6Sxe-gK1b94wVg9s4CaoDETZDhPj3iiHr3eka1Miqwjfk02JO8FD-1kIfYXSHRAfD4xUT_3Khh05z3HaDg13nMLOxCJXpeVThwcdR4d_tLigtcFijGJchQg_9D5uKsat5AAAA",
       "observations": [],
       "lastCheck": {
-        "at": "2026-12-12T00:07:52.491Z",
+        "at": "2026-12-12T00:27:49.298Z",
         "status": "no_listings"
       }
     },
@@ -116,7 +131,7 @@
       "tradeUrl": "https://jp.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACh3LOwrAIBAFwKuE16TxBFt6jWBh4gYEf7hrEcS7h6QeZkLU6xDQRG0aawFB-Brdn4mxDJR7BsFyyqOEXTbrC8P8T0DHhD6NQfAlwOCOSbl_4JZbL6gh9mdfAAAA",
       "observations": [],
       "lastCheck": {
-        "at": "2026-12-12T00:07:54.052Z",
+        "at": "2026-12-12T00:27:50.888Z",
         "status": "no_listings"
       }
     },
@@ -127,7 +142,7 @@
       "tradeUrl": "https://jp.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACjWMsQrDMAwFfyW8pYu_wGuXQJfsIYPSqmBwrESSh2L87yGBrnfHNZiTV0NskN2TFEQYv6vSmhk9oNDGiHiRbA8bRiZ1BPhvv-hTylFZRYcpkzPCvTPEuf0TKh8EfFN21kssfekn8ACl_nYAAAA",
       "observations": [],
       "lastCheck": {
-        "at": "2026-12-12T00:07:55.667Z",
+        "at": "2026-12-12T00:27:52.577Z",
         "status": "no_listings"
       }
     },
@@ -138,7 +153,7 @@
       "tradeUrl": "https://jp.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACh3LMQqAMAxA0bv8uSfI5jnEoWoEQWtp0qGU3l10fryOefRqSOfJfj4JwXSrJa6XMgKu5UaY1mZWjfAHQ-aOt6wIMe0EjvNyLR8sYxkvOB7-51gAAAA",
       "observations": [],
       "lastCheck": {
-        "at": "2026-12-12T00:07:57.326Z",
+        "at": "2026-12-12T00:27:54.117Z",
         "status": "no_listings"
       }
     },
@@ -149,7 +164,7 @@
       "tradeUrl": "https://jp.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACjWMMQqEMBQFryKvzglSWuy29mLxjW_ZQEzk51ssIXcXhW1nhmmoJnZW-IZyWCwZHpXhVFkT0R2y7ITHmErZhkljIBzsd9zwFamBw1sp9mXa4Z5dhZ_bv5G8weETk1FvsfSlX0ABsp52AAAA",
       "observations": [],
       "lastCheck": {
-        "at": "2026-12-12T00:08:54.686Z",
+        "at": "2026-12-12T00:28:52.412Z",
         "status": "no_listings"
       }
     },
@@ -160,7 +175,7 @@
       "tradeUrl": "https://jp.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACjXMMQqAMAxG4avIP_cEHcUTCE7iEDVKoUZp0kFK7y4Kru-DV6BGlhW-4LwsnAIP5SUnmiOjOggdDI82J7Uge9PxQjcc7L7ePoiyNX2QHe57KfxYfiVZ4bCFaJxemOpUH-lhJpBzAAAA",
       "observations": [],
       "lastCheck": {
-        "at": "2026-12-12T00:08:56.323Z",
+        "at": "2026-12-12T00:28:54.010Z",
         "status": "no_listings"
       }
     },
@@ -182,10 +197,16 @@
       "name": "原罪",
       "alias": "Original Sin",
       "tradeUrl": "https://jp.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACjWMMQrDMAxFrxL-7BN4ywkK7RgyqK2SCBzZWMoQjO8eUuj63uM1mJMfhtiQi0tWRBh_jkrvxOgBSjsj4lFlFaU0vEQR4Ge56bizb6f58BRdEX4zQ5zaPyD9ImCR5FxvMfe5XxqnTMR0AAAA",
-      "observations": [],
+      "observations": [
+        {
+          "observedAt": "2026-12-12T00:28:55.660Z",
+          "amount": 19,
+          "currency": "高貴なオーブ"
+        }
+      ],
       "lastCheck": {
-        "at": "2026-12-12T00:08:58.517Z",
-        "status": "no_listings"
+        "at": "2026-12-12T00:28:55.660Z",
+        "status": "priced"
       }
     },
     {
@@ -195,7 +216,7 @@
       "tradeUrl": "https://jp.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACjXMMQqEMBAF0KuEX-cEabfW0maxmNXRBLKJTEZEQu4uCtYPXkVR0r3AVeRNQ05wKDztQr_IaBaJ_gyHgUM0eTHq2fRh9QoLPbebOhI9xXwkHwn2CQvct75OaYbFEqKy3DC2sV07tLEjeAAAAA",
       "observations": [],
       "lastCheck": {
-        "at": "2026-12-12T00:09:00.085Z",
+        "at": "2026-12-12T00:28:57.301Z",
         "status": "no_listings"
       }
     },
