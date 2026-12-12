@@ -111,10 +111,15 @@
           "observedAt": "2026-12-12T05:27:02.078Z",
           "amount": 1,
           "currency": "混沌のオーブ"
+        },
+        {
+          "observedAt": "2026-12-12T05:47:01.075Z",
+          "amount": 1,
+          "currency": "混沌のオーブ"
         }
       ],
       "lastCheck": {
-        "at": "2026-12-12T05:27:02.078Z",
+        "at": "2026-12-12T05:47:01.075Z",
         "status": "priced"
       }
     },
@@ -223,10 +228,15 @@
           "observedAt": "2026-12-12T05:27:03.906Z",
           "amount": 1,
           "currency": "混沌のオーブ"
+        },
+        {
+          "observedAt": "2026-12-12T05:47:02.639Z",
+          "amount": 1,
+          "currency": "混沌のオーブ"
         }
       ],
       "lastCheck": {
-        "at": "2026-12-12T05:27:03.906Z",
+        "at": "2026-12-12T05:47:02.639Z",
         "status": "priced"
       }
     },
@@ -320,10 +330,15 @@
           "observedAt": "2026-12-12T05:27:05.699Z",
           "amount": 5,
           "currency": "混沌のオーブ"
+        },
+        {
+          "observedAt": "2026-12-12T05:47:04.406Z",
+          "amount": 5,
+          "currency": "混沌のオーブ"
         }
       ],
       "lastCheck": {
-        "at": "2026-12-12T05:27:05.699Z",
+        "at": "2026-12-12T05:47:04.406Z",
         "status": "priced"
       }
     },
@@ -377,10 +392,15 @@
           "observedAt": "2026-12-12T05:27:07.568Z",
           "amount": 2,
           "currency": "神のオーブ"
+        },
+        {
+          "observedAt": "2026-12-12T05:47:06.169Z",
+          "amount": 1,
+          "currency": "神のオーブ"
         }
       ],
       "lastCheck": {
-        "at": "2026-12-12T05:27:07.568Z",
+        "at": "2026-12-12T05:47:06.169Z",
         "status": "priced"
       }
     },
@@ -464,10 +484,15 @@
           "observedAt": "2026-12-12T05:28:03.266Z",
           "amount": 60,
           "currency": "高貴なオーブ"
+        },
+        {
+          "observedAt": "2026-12-12T05:48:02.211Z",
+          "amount": 50,
+          "currency": "高貴なオーブ"
         }
       ],
       "lastCheck": {
-        "at": "2026-12-12T05:28:03.266Z",
+        "at": "2026-12-12T05:48:02.211Z",
         "status": "priced"
       }
     },
@@ -478,7 +503,7 @@
       "tradeUrl": "https://jp.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACh3LOwrAIBAFwKuE16TxBFt6jWBh4gYEf7hrEcS7h6QeZkLU6xDQRG0aawFB-Brdn4mxDJR7BsFyyqOEXTbrC8P8T0DHhD6NQfAlwOCOSbl_4JZbL6gh9mdfAAAA",
       "observations": [],
       "lastCheck": {
-        "at": "2026-12-12T05:28:04.771Z",
+        "at": "2026-12-12T05:48:03.661Z",
         "status": "no_listings"
       }
     },
@@ -517,10 +542,15 @@
           "observedAt": "2026-12-12T05:28:06.367Z",
           "amount": 45,
           "currency": "高貴なオーブ"
+        },
+        {
+          "observedAt": "2026-12-12T05:48:05.314Z",
+          "amount": 40,
+          "currency": "高貴なオーブ"
         }
       ],
       "lastCheck": {
-        "at": "2026-12-12T05:28:06.367Z",
+        "at": "2026-12-12T05:48:05.314Z",
         "status": "priced"
       }
     },
@@ -554,10 +584,15 @@
           "observedAt": "2026-12-12T05:28:08.118Z",
           "amount": 1,
           "currency": "神のオーブ"
+        },
+        {
+          "observedAt": "2026-12-12T05:48:06.809Z",
+          "amount": 20,
+          "currency": "高貴なオーブ"
         }
       ],
       "lastCheck": {
-        "at": "2026-12-12T05:28:08.118Z",
+        "at": "2026-12-12T05:48:06.809Z",
         "status": "priced"
       }
     },
@@ -606,10 +641,15 @@
           "observedAt": "2026-12-12T05:29:03.231Z",
           "amount": 16,
           "currency": "混沌のオーブ"
+        },
+        {
+          "observedAt": "2026-12-12T05:49:02.548Z",
+          "amount": 16,
+          "currency": "混沌のオーブ"
         }
       ],
       "lastCheck": {
-        "at": "2026-12-12T05:29:03.231Z",
+        "at": "2026-12-12T05:49:02.548Z",
         "status": "priced"
       }
     },
@@ -620,7 +660,7 @@
       "tradeUrl": "https://jp.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACjXMMQqAMAxG4avIP_cEHcUTCE7iEDVKoUZp0kFK7y4Kru-DV6BGlhW-4LwsnAIP5SUnmiOjOggdDI82J7Uge9PxQjcc7L7ePoiyNX2QHe57KfxYfiVZ4bCFaJxemOpUH-lhJpBzAAAA",
       "observations": [],
       "lastCheck": {
-        "at": "2026-12-12T05:29:04.904Z",
+        "at": "2026-12-12T05:49:04.210Z",
         "status": "no_listings"
       }
     },
@@ -717,10 +757,15 @@
           "observedAt": "2026-12-12T05:29:06.764Z",
           "amount": 80,
           "currency": "高貴なオーブ"
+        },
+        {
+          "observedAt": "2026-12-12T05:49:05.995Z",
+          "amount": 70,
+          "currency": "高貴なオーブ"
         }
       ],
       "lastCheck": {
-        "at": "2026-12-12T05:29:06.764Z",
+        "at": "2026-12-12T05:49:05.995Z",
         "status": "priced"
       }
     },
@@ -799,10 +844,15 @@
           "observedAt": "2026-12-12T05:29:08.785Z",
           "amount": 2,
           "currency": "混沌のオーブ"
+        },
+        {
+          "observedAt": "2026-12-12T05:49:07.851Z",
+          "amount": 2,
+          "currency": "混沌のオーブ"
         }
       ],
       "lastCheck": {
-        "at": "2026-12-12T05:29:08.785Z",
+        "at": "2026-12-12T05:49:07.851Z",
         "status": "priced"
       }
     },
